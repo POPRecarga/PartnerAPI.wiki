@@ -1,6 +1,6 @@
 == Nivel 2 ==
 # Quick Links
-1. [How To Use](#nivel2)
+1. [How To Use](#nivel-2)
 
 
 [[HOW TO USE]]
