@@ -1,6 +1,6 @@
-Welcome to the PartnerAPI wiki!
+
 # Quick Links
- [[How To Use|HowToUse]]
+ [[How To Use|#1]]
 
 # 1.HOW TO USE
 
