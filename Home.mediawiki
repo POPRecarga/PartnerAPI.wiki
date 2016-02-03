@@ -1,5 +1,5 @@
-===Quick Links===
-1. [[home#how-to-use|How To Use]]
+==Quick Links==
+1.[[home#how-to-use|How To Use]]
 
 
 ==HOW TO USE==
