@@ -74,13 +74,13 @@ InPDV-issued access tokens can be used to access all the REST API endpoints and 
 
 The one-time payment involve three steps:
 
-I.Pass payment information to create a payment
+'''1.Pass payment information to create a payment: '''
 First collect payment details from the user and pass them to InPDV.
 
-II.Payment approval
+'''2.Payment approval: '''
 The user must approve the payment before you can execute and complete the sale.
 
-III.Execute the payment
+'''3.Execute the payment: '''
 When the user approves the payment you can complete the payment.
 
 
@@ -95,7 +95,7 @@ You can use one of the following method to integrate this payment option to your
 
 There are three simple steps to make your first payment using API Integration – SMS Token call.
 
- CREATE PAYMENT
+'''CREATE PAYMENT'''
 	
 To create a payment transaction you must to make a POST request in /payments resource.
 
@@ -120,7 +120,7 @@ To create a payment transaction you must to make a POST request in /payments res
 Obs:The parameters “brandId” and “currencyCode” are optional.
 Obs2:The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999
 
-Sample Response
+'''Sample Response'''
 The following is the sample response:
  <nowiki>HTTP/1.1 201 Created
  Content-Type: application/json; charset=utf-8
@@ -147,11 +147,11 @@ The following is the sample response:
 
 The response of create payment operation has all links that you need to get approve or cancel the specified transaction.
 
- PAYMENT APPROVAL
+'''PAYMENT APPROVAL'''
 	
 To approve a payment transaction you must make a PUT request in /payments/{transactionId}/token/{token} resource, where {transactionId} is the identifier of a previously created transaction and {token} is alphanumeric value sent to the user.
 
-Example PUT
+'''Example PUT'''
  <nowiki>The following is an example PUT request to approve a payment.
  PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/token/{token} HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
@@ -159,7 +159,7 @@ Example PUT
  Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…</nowiki>
 
 
-Sample Response
+'''Sample Response'''
 The following is the sample response:
  <nowiki>HTTP/1.1 200 OK
  Content-Type: application/json; charset=utf-8
@@ -185,11 +185,11 @@ The following is the sample response:
  }</nowiki>
 
  	The response of payment approval has all links that you need to execute or get the specified transaction.
- CANCEL PAYMENT
+'''CANCEL PAYMENT'''
 	
 To cancel a payment transaction you must make a PUT request in /payments/{transactionId}/cancel resource, where {transactionId} is the  identifier of a previously created or approved transaction.
 
-Example PUT
+'''Example PUT'''
 The following is an example PUT request to cancel a payment.
  <nowiki>PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/cancel HTTP/1.1
  Host: sandbox.api.sandbox.inpdv.com.br 
@@ -214,18 +214,18 @@ The following is the sample response:
 
  	The response of execute payment has only a link that you can get the specified transaction.
 
- EXECUTE PAYMENT
+'''EXECUTE PAYMENT'''
 	
 To execute a payment transaction you must make a PUT request in /payments/{transactionId}/execute resource, where {transactionId} is the identifier of a previously created and approved transaction.
 
-Example PUT
+'''Example PUT'''
 The following is an example PUT request to execute a payment.
  <nowiki>PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/execute HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
  Content-Type: application/json; charset=utf-8
  Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…</nowiki>
 
-Sample Response
+'''Sample Response'''
 The following is the sample response:
  <nowiki>HTTP/1.1 200 OK
  Content-Type: application/json; charset=utf-8 
@@ -262,7 +262,7 @@ The following is the sample response:
 
 In order to make a recurring payment you must first authenticate the relationship between your application and the client. This is a two steps process and your application must have recurring payments permissions:
 
- AUTHENTICATION
+'''AUTHENTICATION'''
 
 	First collect user identifier and pass it to InPDV.
 
@@ -277,7 +277,7 @@ The following is an example POST request to generate an authentication OTPasswor
 The expected response is:
  HTTP/1.1 200 OK
 
- AUTHORIZATION
+'''AUTHORIZATION'''
 
 	After the authentication request, you need to collect the one-time password from the client in order to authorize and generate a recurring token
 
@@ -307,7 +307,7 @@ The following is the sample response:
 
 Having the recurring Token of the user, making and executing a payment become simple, all you need to do is pass the purchase information and recurring token to the InPDV API.
 
- PAYMENT
+'''PAYMENT'''
 	
 The following POST request is an example of request to create and execute a new payment using the recurring method.
  <nowiki>POST /recurring/payment/+5511XXXXXXXXX HTTP/1.1
@@ -324,11 +324,12 @@ The following POST request is an example of request to create and execute a new 
            “description”: “Product X”
      }
  }</nowiki>
- 	The parameters “brandId” and “currencyCode” are optional.
- 	The parameter “identifier” is a user phone number in E.164 format. 
-e.g., +5511999999999
 
-Sample Response
+''The parameters “brandId” and “currencyCode” are optional.''
+
+''The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999''
+
+'''Sample Response'''
 The following is the sample response:
  <nowiki>HTTP/1.1 201 Created
  Content-Type: application/json; charset=utf-8
@@ -342,7 +343,8 @@ The following is the sample response:
          "method":"Get"
      }]
  }</nowiki>
- 	The response of recurring payment has only a link where you can get the specified transaction.
+
+The response of recurring payment has only a link where you can get the specified transaction.
 
 
 
