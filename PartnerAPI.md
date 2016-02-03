@@ -1,6 +1,6 @@
 
 # Quick Links
- [[How To Use|#1]]
+ [[How To Use[1]]
 
 # 1.HOW TO USE
 
