@@ -5,14 +5,14 @@ If you need a new payment method for your website, InDPV offers you the possibil
 
 
 
-:==1.1.AUTHENTICATION==
+: ==1.1.AUTHENTICATION==
 
 There are three simple steps to make your first REST API call. 
 
-::===I. CREATE A APPLICATION ===
+:: ===I. CREATE A APPLICATION ===
 Request your  client_id  and client_secret. 
 
-::===II. OBTAIN AN ACCESS TOKEN ===
+:: ===II. OBTAIN AN ACCESS TOKEN ===
 Before your application can access InPDV private data using the API, it must obtain an access token that grants access to that API.
 To get an access token, use HTTP Basic Authentication in a /token call with the client id and secret and include a preset grant_type set to client_credentials in the request body. InPDV Authorization Server will send to your application an access token. The specific kind of access token that InPDV provides is called a “Bearer Token”.
 
