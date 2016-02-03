@@ -1,19 +1,19 @@
 Welcome to the PartnerAPI wiki!
 # Quick Links
- [[my internal link|HowToUse]]
+ [[How To Use|HowToUse]]
 
-### 1.HOW TO USE [HowToUse]
+# 1.HOW TO USE [HowToUse]
 
 If you need a new payment method for your website, InDPV offers you the possibility to add POP option for online payment for those that does not have a bank account or credit card. They can purchase credits through points of sale and use this credits in your website. 
 
-1.1.AUTHENTICATION
+##1.1.AUTHENTICATION
 
 There are three simple steps to make your first REST API call. 
 
-I. CREATE A APPLICATION 
+###I. CREATE A APPLICATION 
 Request your  client_id  and client_secret. 
 
-II. OBTAIN AN ACCESS TOKEN 
+###II. OBTAIN AN ACCESS TOKEN 
 Before your application can access InPDV private data using the API, it must obtain an access token that grants access to that API.
 To get an access token, use HTTP Basic Authentication in a /token call with the client id and secret and include a preset grant_type set to client_credentials in the request body. InPDV Authorization Server will send to your application an access token. The specific kind of access token that InPDV provides is called a “Bearer Token”.
 
@@ -47,7 +47,7 @@ HTTP/1.1 200 OK
 "expires_in":3599
 }
 
-III. MAKE AN API CALL
+###III. MAKE AN API CALL
 
 Once you have your access token, you’re ready to make your call. Here’s a simple call to test InPDV API with only the required fields.
 
@@ -70,17 +70,17 @@ Content-Type: application/json; charset=utf-8
  	Access token validity and expiration
 
 InPDV-issued access tokens can be used to access all the REST API endpoints and have a finite lifetime. You must write code to detect when an access token expires. You can either do this by keeping track of the ‘expires_in’ value (returned as a value in seconds) in the token request, or handle the error response (401 Unauthorized) from the API endpoint when an expired token is used.
-1.2.	ONE-TIME PAYMENT
+##1.2.	ONE-TIME PAYMENT
 
 The one-time payment involve three steps:
 
-I.	Pass payment information to create a payment
+###I.	Pass payment information to create a payment
 First collect payment details from the user and pass them to InPDV.
 
-II.	Payment approval
+###II.	Payment approval
 The user must approve the payment before you can execute and complete the sale.
 
-III.	Execute the payment
+###III.	Execute the payment
 When the user approves the payment you can complete the payment.
 
 
@@ -267,9 +267,9 @@ Content-Type: application/json; charset=utf-8
 
 
 
-1.3.	 RECURRING PAYMENTS
+##1.3.	 RECURRING PAYMENTS
 
-1.3.1 GETTING A RECURRING TOKEN
+###1.3.1 GETTING A RECURRING TOKEN
 
 In order to make a recurring payment you must first authenticate the relationship between your application and the client. This is a two steps process and your application must have recurring payments permissions:
 
@@ -313,7 +313,7 @@ Content-Type: application/json; charset=utf-8
 
 
 
-1.3.2 PAYMENT USING A RECURRING TOKEN
+###1.3.2 PAYMENT USING A RECURRING TOKEN
 
 Having the recurring Token of the user, making and executing a payment become simple, all you need to do is pass the purchase information and recurring token to the InPDV API.
 
@@ -357,7 +357,7 @@ Content-Type: application/json; charset=utf-8
 
 
 
-1.4.	CHARGEBACKS
+##1.4.	CHARGEBACKS
 
 To execute a chargeback transaction you must make a GET request in /chargebacks/{transactionId} resource, where {transactionId} is the identifier of a previously executed transaction.
 
@@ -369,16 +369,16 @@ Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 
 
-2.	API RESOURCE REFERENCE
+#2.	API RESOURCE REFERENCE
 
 For resources below use as base API URL https://api.sandbox.inpdv.com.br. 
 
-2.1.	AUTHENTICATION
+##2.1.	AUTHENTICATION
 Method	Resource	Parameters	Response	Notes
 POST	/token	grant_type, client_id, client_secret	(200) 	Retrieves an access token to use the system.
 
 
-2.2.	PAYMENT
+##2.2.	PAYMENT
 Only authenticated user can do this.
 Method	Resource	Parameters	Response	Notes
 POST	/payments	identifier
@@ -392,7 +392,7 @@ token	(200) 	Authorize the specified transaction using specified token.
 GET	/payments/{transactionId}	transactionId	(200)	Retrieve payment transaction details.
 PUT	/payments/{transactionId}/cancel	transactionId	(200)	Cancel not executed transaction. Just pending, authorized and inactive transactions can be cancelled.
 
-2.3.	RECURRING
+##2.3.	RECURRING
 Only authenticated user can do this.
 Method	Resource	Parameters	Response	Notes
 POST	/recurring/{}		(200) 	Generate an OTPassword for the client.
@@ -403,7 +403,7 @@ POST	/ recurring/payment	identifier,
 recurringToken,
 transaction (amount, description, currencyCode)	(201) 
 	Creates and executes an approved payment in the system. 
-2.4.	CHARGEBACK
+##2.4.	CHARGEBACK
 Only authenticated user can do this.
 
 Method	Resource	Parameters	Response	Notes
