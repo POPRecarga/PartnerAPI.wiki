@@ -408,11 +408,16 @@ The following is an example GET request to execute a payment.
 
 ##2.Payment
 Only authenticated user can do this.
->Method	Resource	Parameters	Response	Notes
->POST	/payments	identifier
->transaction (amount, description, currencyCode)	(201) 
-	Creates a new payment in the system. 
->PUT	/payments/{transactionId}/execute	transactionId	(200) 	Execute the specified transaction.
+
+|Method|Resource|Parameters|Response|Notes|
+|---	|---	|---	|---	|---	|
+|POST|/payments|identifier, transaction (amount, description, currencyCode)|(201) |Creates a new payment in the system.|
+|PUT	|/payments/{transactionId}/execute|transactionId|(200)|Execute the specified transaction.|
+||||||
+||||||
+||||||
+
+	 	
 >GET	/payments/{transactionId}/token/	 	(200) 
 >Status of resent token services.	Resend a new token for a specified transaction.
 >PUT	/payments/{transactionId}/token/{token}	transactionId
@@ -421,6 +426,11 @@ Only authenticated user can do this.
 >PUT	/payments/{transactionId}/cancel	transactionId	(200)	Cancel not executed transaction. Just >pending, authorized and inactive transactions can be cancelled.
 
 ##3.Recurring
+|Method|Resource|Parameters|Response|Notes|
+|---	|---	|---	|---	|---	|
+|  	|  	|  	|  	|  	|
+|  	|  	|  	|  	|  	|
+|  	|  	|  	|  	|  	|
 Only authenticated user can do this.
 >Method	Resource	Parameters	Response	Notes
 >POST	/recurring/{}		(200) 	Generate an OTPassword for the client.
@@ -435,6 +445,12 @@ Only authenticated user can do this.
 
 ##4.Chargeback
 Only authenticated user can do this.
+
+|Method|Resource|Parameters|Response|Notes|
+|---	|---	|---	|---	|---	|
+|  	|  	|  	|  	|  	|
+|  	|  	|  	|  	|  	|
+|  	|  	|  	|  	|  	|
 
 >Method	Resource	Parameters	Response	Notes
 >GET	/chargebacks/{transactionId}	transactionId	(200) 
