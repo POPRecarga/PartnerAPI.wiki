@@ -9,10 +9,10 @@ If you need a new payment method for your website, InDPV offers you the possibil
 
 There are three simple steps to make your first REST API call. 
 
-###I.Create Application
+###1.1.Create Application
 Request your  ''client_id''  and ''client_secret''. 
 
-###II.Obtain an acess token
+###1.2.Obtain an acess token
 Before your application can access InPDV private data using the API, it must obtain an access token that grants access to that API. To get an access token, use HTTP Basic Authentication in a /token call with the client id and secret and include a preset grant_type set to client_credentials in the request body. InPDV Authorization Server will send to your application an access token. The specific kind of access token that InPDV provides is called a “Bearer Token”.
 
 Example Post
@@ -44,34 +44,47 @@ The body of the request is all on one line. However, line feeds have been added 
 Sample Response
 The following is the sample response:
 
- <nowiki>HTTP/1.1 200 OK
+```
+ HTTP/1.1 200 OK
   
  {
      "access_token":"BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…",
      "token_type":"bearer",
      "expires_in":3599
- }</nowiki>
+ }
+```
 
-###III.Make an API call
+###1.3.Make an API call
 
 Once you have your access token, you’re ready to make your call. Here’s a simple call to test InPDV API with only the required fields.
 
 Example GET
- <nowiki>The following is an example GET request to make an API Call.
+```
+ The following is an example GET request to make an API Call.
  GET /users/me HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…</nowiki>
+ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+```
 
 Sample Response:
 The following is the sample response:
- <nowiki>HTTP/1.1 200 OK
+```
+ HTTP/1.1 200 OK
  Content-Type: application/json; charset=utf-8
  {
      "identifier":"MyUserName",
      "links":[]
- }</nowiki>
+ }
+```
 
 InPDV-issued access tokens can be used to access all the REST API endpoints and have a finite lifetime. You must write code to detect when an access token expires. You can either do this by keeping track of the ‘expires_in’ value (returned as a value in seconds) in the token request, or handle the error response (401 Unauthorized) from the API endpoint when an expired token is used.
+
+
+***
+
+
+
+
 
 
 
@@ -79,15 +92,14 @@ InPDV-issued access tokens can be used to access all the REST API endpoints and 
 
 The one-time payment involve three steps:
 
-'''1.Pass payment information to create a payment: '''
+**I.Pass payment information to create a payment:**
 First collect payment details from the user and pass them to InPDV.
 
-'''2.Payment approval: '''
+**II.Payment approval:**
 The user must approve the payment before you can execute and complete the sale.
 
-'''3.Execute the payment: '''
+**III.Execute the payment:**
 When the user approves the payment you can complete the payment.
-
 
 For all forms of payments using InPDV, the user must activate his account previously. If the user is not already active, he will finish the order upon completing his registration.
 
@@ -96,15 +108,16 @@ You can use one of the following method to integrate this payment option to your
 
 <!--Adicionar Imagem pagina 5 -->
 
-###I. Make your first payment
+###2.1.Make your first payment
 
 There are three simple steps to make your first payment using API Integration – SMS Token call.
 
-'''CREATE PAYMENT'''
+####2.1.1.CREATE PAYMENT
 	
 To create a payment transaction you must to make a POST request in /payments resource.
 
- <nowiki>Example Post
+```
+ Example Post
  The following is an example POST request to create a payment transaction.
  POST /payments HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
@@ -120,14 +133,17 @@ To create a payment transaction you must to make a POST request in /payments res
           "currencyCode": "BRL",
           "description": "Product X"
     }
- }</nowiki>
+ }
+```
 
-Obs:The parameters “brandId” and “currencyCode” are optional.
-Obs2:The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999
+>Obs:The parameters “brandId” and “currencyCode” are optional.
 
-'''Sample Response'''
+>Obs2:The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999
+
+**Sample Response**
 The following is the sample response:
- <nowiki>HTTP/1.1 201 Created
+ ```
+ HTTP/1.1 201 Created
  Content-Type: application/json; charset=utf-8
   
  {
@@ -148,25 +164,26 @@ The following is the sample response:
          "rel":"Cancel",
          "method":"Put"
      }]
- }</nowiki>
+ }
+```
+>Obs: The response of create payment operation has all links that you need to get approve or cancel the specified >transaction.
 
-The response of create payment operation has all links that you need to get approve or cancel the specified transaction.
-
-'''PAYMENT APPROVAL'''
+####2.1.2.PAYMENT APPROVAL
 	
 To approve a payment transaction you must make a PUT request in /payments/{transactionId}/token/{token} resource, where {transactionId} is the identifier of a previously created transaction and {token} is alphanumeric value sent to the user.
 
-'''Example PUT'''
- <nowiki>The following is an example PUT request to approve a payment.
+**Example PUT**
+```
+ The following is an example PUT request to approve a payment.
  PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/token/{token} HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
  Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…</nowiki>
+ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+```
 
-
-'''Sample Response'''
-The following is the sample response:
- <nowiki>HTTP/1.1 200 OK
+**The following is the sample response:**
+```
+ HTTP/1.1 200 OK
  Content-Type: application/json; charset=utf-8
   
  {
@@ -187,27 +204,31 @@ The following is the sample response:
          "rel":"Cancel",
          "method":"Put"
      }]
- }</nowiki>
+ }
+```
+>Obs: The response of payment approval has all links that you need to execute or get the specified transaction.
 
- 	The response of payment approval has all links that you need to execute or get the specified transaction.
-'''CANCEL PAYMENT'''
-	
+####2.1.3.CANCEL PAYMENT
 To cancel a payment transaction you must make a PUT request in /payments/{transactionId}/cancel resource, where {transactionId} is the  identifier of a previously created or approved transaction.
 
-'''Example PUT'''
+**Example PUT**
 The following is an example PUT request to cancel a payment.
- <nowiki>PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/cancel HTTP/1.1
+```
+ PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/cancel HTTP/1.1
  Host: sandbox.api.sandbox.inpdv.com.br 
  Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…</nowiki>
+ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+```
+>Obs: The payment will be canceled should not have been previously executed. You can cancel payment transactions already created or approved. 
 
- 	The payment will be canceled should not have been previously executed. You can cancel payment transactions already created or approved. 
- 	All transactions pending approval or pending execution are automatically canceled after an interval.
-Sample Response
-The following is the sample response:
- <nowiki>HTTP/1.1 200 OK
+>Obs2: All transactions pending approval or pending execution are automatically canceled after an interval.
+
+
+**The following is the sample response:**
+```
+ HTTP/1.1 200 OK
  Content-Type: application/json; charset=utf-8
-  
+ 
  {
      "id":"0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
      "links":[
@@ -215,24 +236,26 @@ The following is the sample response:
          "href":"https://sandbox.api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
          "rel":"Self",
          "method":"Get"
-     }]}</nowiki>
+     }]}
+```
+>Obs: The response of execute payment has only a link that you can get the specified transaction.
 
- 	The response of execute payment has only a link that you can get the specified transaction.
-
-'''EXECUTE PAYMENT'''
+####2.1.4.EXECUTE PAYMENT
 	
 To execute a payment transaction you must make a PUT request in /payments/{transactionId}/execute resource, where {transactionId} is the identifier of a previously created and approved transaction.
 
 '''Example PUT'''
 The following is an example PUT request to execute a payment.
- <nowiki>PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/execute HTTP/1.1
+```
+ PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/execute HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
  Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…</nowiki>
+ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+```
 
-'''Sample Response'''
-The following is the sample response:
- <nowiki>HTTP/1.1 200 OK
+**The following is the sample response:**
+```
+ HTTP/1.1 200 OK
  Content-Type: application/json; charset=utf-8 
  
  {
@@ -243,9 +266,9 @@ The following is the sample response:
          "rel":"Self",
          "method":"Get"
      }]
- }</nowiki>
-
- 	The response of execute payment has only a link that you can get the specified transaction.
+ }
+```
+>Obs: The response of execute payment has only a link that you can get the specified transaction.
 
 
 
@@ -263,7 +286,7 @@ The following is the sample response:
 
 ##3.Recurring Payments
 
-###Getting a RecurringToken
+###3.1.Getting a RecurringToken
 
 In order to make a recurring payment you must first authenticate the relationship between your application and the client. This is a two steps process and your application must have recurring payments permissions:
 
@@ -272,50 +295,54 @@ In order to make a recurring payment you must first authenticate the relationshi
 	First collect user identifier and pass it to InPDV.
 
 The following is an example POST request to generate an authentication OTPassword for the user.
- <nowiki>POST /recurring/+5531XXXXXXXXX HTTP/1.1
+```
+ POST /recurring/+5531XXXXXXXXX HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
  Content-Type: application/json
  Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
   
- “1”</nowiki>
+ “1”
+```
 
 The expected response is:
- HTTP/1.1 200 OK
+> HTTP/1.1 200 OK
 
 '''AUTHORIZATION'''
 
 	After the authentication request, you need to collect the one-time password from the client in order to authorize and generate a recurring token
 
 The following is a POST request example to authorize your application in order to get the recurring token.
- <nowiki>POST /recurring/authorize/+5531XXXXXXXXX HTTP/1.1
+```
+ POST /recurring/authorize/+5531XXXXXXXXX HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
  Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
   
- “845697”</nowiki>
+ “845697”
+```
 	
 The following is the sample response: 
-
- <nowiki>HTTP/1.1 200 OK
+```
+ HTTP/1.1 200 OK
  Content-Length: 130
  Content-Type: application/json; charset=utf-8
  … 
   
- "2348f9d3e20f29f7cf0a964dd2d3edb359c86f497f8b12f13b6e5c9a8c3be374c491afa7f516c13629a47c2e03ce93d3392beab3a2e5a7150b7776fb9f3722f0"</nowiki>
-
-	
- 	The recurringToken of the user must be passed on whenever you want to make a recurring payment
-
+"2348f9d3e20f29f7cf0a964dd2d3edb359c86f497f8b12f13b6e5c9a8c3be374c491afa7f516c13629a47c2e03ce93d3392beab3a2e5a7150b7776fb9f3722f0"
+```
+>Obs: The recurringToken of the user must be passed on whenever you want to make a recurring payment
 
 
 
-###Payment using a RecurringToken
+
+###3.2Payment using a RecurringToken
 
 Having the recurring Token of the user, making and executing a payment become simple, all you need to do is pass the purchase information and recurring token to the InPDV API.
 
 '''PAYMENT'''
 	
 The following POST request is an example of request to create and execute a new payment using the recurring method.
- <nowiki>POST /recurring/payment/+5511XXXXXXXXX HTTP/1.1
+```
+ POST /recurring/payment/+5511XXXXXXXXX HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
  Content-Type: application/json; charset=utf-8
  Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
@@ -328,15 +355,15 @@ The following POST request is an example of request to create and execute a new 
            “currencyCode”: “BRL”,
            “description”: “Product X”
      }
- }</nowiki>
-
-''The parameters “brandId” and “currencyCode” are optional.''
-
-''The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999''
+ }
+```
+>Obs:The parameters “brandId” and “currencyCode” are optional.
+>Obs2:The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999
 
 '''Sample Response'''
 The following is the sample response:
- <nowiki>HTTP/1.1 201 Created
+```
+ HTTP/1.1 201 Created
  Content-Type: application/json; charset=utf-8
   
  {
@@ -347,7 +374,8 @@ The following is the sample response:
          "rel":"Self",
          "method":"Get"
      }]
- }</nowiki>
+ }
+```
 
 The response of recurring payment has only a link where you can get the specified transaction.
 
@@ -361,10 +389,12 @@ To execute a chargeback transaction you must make a GET request in /chargebacks/
 
 Example GET
 The following is an example GET request to execute a payment.
- <nowiki>GET /chargebacks/5578a3ae-ee7f-4ed8-9e56-529da9f263d8 HTTP/1.1
+```
+ GET /chargebacks/5578a3ae-ee7f-4ed8-9e56-529da9f263d8 HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
  Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…</nowiki>
+ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+```
 
 
 =API RESOURCE REFERENCE=
@@ -372,40 +402,40 @@ The following is an example GET request to execute a payment.
 For resources below use as base API URL https://api.sandbox.inpdv.com.br. 
 
 ##1.Authentication
-Method	Resource	Parameters	Response	Notes
-POST	/token	grant_type, client_id, client_secret	(200) 	Retrieves an access token to use the system.
+>Method	Resource	Parameters	Response	Notes
+>POST	/token	grant_type, client_id, client_secret	(200) 	Retrieves an access token to use the system.
 
 
 ##2.Payment
 Only authenticated user can do this.
-Method	Resource	Parameters	Response	Notes
-POST	/payments	identifier
-transaction (amount, description, currencyCode)	(201) 
+>Method	Resource	Parameters	Response	Notes
+>POST	/payments	identifier
+>transaction (amount, description, currencyCode)	(201) 
 	Creates a new payment in the system. 
-PUT	/payments/{transactionId}/execute	transactionId	(200) 	Execute the specified transaction.
-GET	/payments/{transactionId}/token/	 	(200) 
-Status of resent token services.	Resend a new token for a specified transaction.
-PUT	/payments/{transactionId}/token/{token}	transactionId
-token	(200) 	Authorize the specified transaction using specified token.
-GET	/payments/{transactionId}	transactionId	(200)	Retrieve payment transaction details.
-PUT	/payments/{transactionId}/cancel	transactionId	(200)	Cancel not executed transaction. Just pending, authorized and inactive transactions can be cancelled.
+>PUT	/payments/{transactionId}/execute	transactionId	(200) 	Execute the specified transaction.
+>GET	/payments/{transactionId}/token/	 	(200) 
+>Status of resent token services.	Resend a new token for a specified transaction.
+>PUT	/payments/{transactionId}/token/{token}	transactionId
+>token	(200) 	Authorize the specified transaction using specified token.
+>GET	/payments/{transactionId}	transactionId	(200)	Retrieve payment transaction details.
+>PUT	/payments/{transactionId}/cancel	transactionId	(200)	Cancel not executed transaction. Just >pending, authorized and inactive transactions can be cancelled.
 
 ##3.Recurring
 Only authenticated user can do this.
-Method	Resource	Parameters	Response	Notes
-POST	/recurring/{}		(200) 	Generate an OTPassword for the client.
-POST	/ recurring/authorize	Identifier,
-recurringToken	(200)
-recurringToken value.	Authorize your application to use OCTB with the user.
-POST	/ recurring/payment	identifier,
-recurringToken,
-transaction (amount, description, currencyCode)	(201) 
+>Method	Resource	Parameters	Response	Notes
+>POST	/recurring/{}		(200) 	Generate an OTPassword for the client.
+>POST	/ recurring/authorize	Identifier,
+>recurringToken	(200)
+>recurringToken value.	Authorize your application to use OCTB with the user.
+>POST	/ recurring/payment	identifier,
+>recurringToken,
+>transaction (amount, description, currencyCode)	(201) 
 	Creates and executes an approved payment in the system. 
 
 
 ##4.Chargeback
 Only authenticated user can do this.
 
-Method	Resource	Parameters	Response	Notes
-GET	/chargebacks/{transactionId}	transactionId	(200) 
-	Performs the transaction chargeback.
+>Method	Resource	Parameters	Response	Notes
+>GET	/chargebacks/{transactionId}	transactionId	(200) 
+>	Performs the transaction chargeback.
