@@ -334,7 +334,7 @@ The following is the sample response:
 
 
 
-###3.2Payment using a RecurringToken
+###3.2.Payment using a RecurringToken
 
 Having the recurring Token of the user, making and executing a payment become simple, all you need to do is pass the purchase information and recurring token to the InPDV API.
 
@@ -397,14 +397,14 @@ The following is an example GET request to execute a payment.
 ```
 
 
-=API RESOURCE REFERENCE=
-
-For resources below use as base API URL https://api.sandbox.inpdv.com.br. 
+#API RESOURCE REFERENCE
+**For resources below use as base API URL https://api.sandbox.inpdv.com.br**
 
 ##1.Authentication
->Method	Resource	Parameters	Response	Notes
->POST	/token	grant_type, client_id, client_secret	(200) 	Retrieves an access token to use the system.
 
+|Method	|Resource|Parameters|Response	|Notes	|
+|---	|---	 |---	    |---	|---	|
+|POST|/token|grant_type, client_id, client_secret|(200)|Retrieves an access token to use the system|
 
 ##2.Payment
 Only authenticated user can do this.
