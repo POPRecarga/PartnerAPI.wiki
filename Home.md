@@ -1,40 +1,45 @@
 
-=HOW TO USE=
+#HOW TO USE
 
 If you need a new payment method for your website, InDPV offers you the possibility to add POP option for online payment for those that does not have a bank account or credit card. They can purchase credits through points of sale and use this credits in your website. 
 
 
 
-==1.Authentication==
+##1.Authentication
 
 There are three simple steps to make your first REST API call. 
 
-===I.Create Application ===
+###I.Create Application
 Request your  ''client_id''  and ''client_secret''. 
 
-===II.Obtain an acess token ===
+###II.Obtain an acess token
 Before your application can access InPDV private data using the API, it must obtain an access token that grants access to that API. To get an access token, use HTTP Basic Authentication in a /token call with the client id and secret and include a preset grant_type set to client_credentials in the request body. InPDV Authorization Server will send to your application an access token. The specific kind of access token that InPDV provides is called a “Bearer Token”.
 
 Example Post
 The following is an example POST request to obtain access token.
 
- <nowiki>POST /token HTTP/1.1
+
+```
+ POST /token HTTP/1.1
  Host: api.sandbox.inpdv.com.br
  content-type: application/x-www-form-urlencoded;charset=utf-8
  Content-Length: 71
-  
- grant_type=client_credentials&client_id=XY1234ABC&client_secret=9&uajd0</nowiki>
+ 
+ grant_type=client_credentials&client_id=XY1234ABC&client_secret=9&uajd0
+```
 
 The body of the request is all on one line. However, line feeds have been added to make the examples easier to read.
 
- <nowiki>POST /token HTTP/1.1
+ ```
+ POST /token HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
  content-type: application/x-www-form-urlencoded;charset=utf-8
  Content-Length: 71
-  
+ 
  grant_type=client_credentials
  &client_id=XY1234ABC
- &client_secret=9&uajd0</nowiki>
+ &client_secret=9&uajd0
+```
 
 Sample Response
 The following is the sample response:
@@ -47,7 +52,7 @@ The following is the sample response:
      "expires_in":3599
  }</nowiki>
 
-===III.Make an API call===
+###III.Make an API call
 
 Once you have your access token, you’re ready to make your call. Here’s a simple call to test InPDV API with only the required fields.
 
@@ -70,7 +75,7 @@ InPDV-issued access tokens can be used to access all the REST API endpoints and 
 
 
 
-==2.One-Time Payment==
+##2.One-Time Payment
 
 The one-time payment involve three steps:
 
@@ -91,7 +96,7 @@ You can use one of the following method to integrate this payment option to your
 
 <!--Adicionar Imagem pagina 5 -->
 
-===I. Make your first payment===
+###I. Make your first payment
 
 There are three simple steps to make your first payment using API Integration – SMS Token call.
 
@@ -256,9 +261,9 @@ The following is the sample response:
 
 
 
-==3.Recurring Payments==
+##3.Recurring Payments
 
-===Getting a RecurringToken===
+###Getting a RecurringToken
 
 In order to make a recurring payment you must first authenticate the relationship between your application and the client. This is a two steps process and your application must have recurring payments permissions:
 
@@ -303,7 +308,7 @@ The following is the sample response:
 
 
 
-===Payment using a RecurringToken===
+###Payment using a RecurringToken
 
 Having the recurring Token of the user, making and executing a payment become simple, all you need to do is pass the purchase information and recurring token to the InPDV API.
 
@@ -350,7 +355,7 @@ The response of recurring payment has only a link where you can get the specifie
 
 
 
-==4.Chargebacks==
+##4.Chargebacks
 
 To execute a chargeback transaction you must make a GET request in /chargebacks/{transactionId} resource, where {transactionId} is the identifier of a previously executed transaction.
 
@@ -366,12 +371,12 @@ The following is an example GET request to execute a payment.
 
 For resources below use as base API URL https://api.sandbox.inpdv.com.br. 
 
-==1.Authentication==
+##1.Authentication
 Method	Resource	Parameters	Response	Notes
 POST	/token	grant_type, client_id, client_secret	(200) 	Retrieves an access token to use the system.
 
 
-==2.Payment==
+##2.Payment
 Only authenticated user can do this.
 Method	Resource	Parameters	Response	Notes
 POST	/payments	identifier
@@ -385,7 +390,7 @@ token	(200) 	Authorize the specified transaction using specified token.
 GET	/payments/{transactionId}	transactionId	(200)	Retrieve payment transaction details.
 PUT	/payments/{transactionId}/cancel	transactionId	(200)	Cancel not executed transaction. Just pending, authorized and inactive transactions can be cancelled.
 
-==3.Recurring==
+##3.Recurring
 Only authenticated user can do this.
 Method	Resource	Parameters	Response	Notes
 POST	/recurring/{}		(200) 	Generate an OTPassword for the client.
@@ -398,7 +403,7 @@ transaction (amount, description, currencyCode)	(201)
 	Creates and executes an approved payment in the system. 
 
 
-==4.Chargeback==
+##4.Chargeback
 Only authenticated user can do this.
 
 Method	Resource	Parameters	Response	Notes
