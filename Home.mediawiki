@@ -8,7 +8,7 @@ If you need a new payment method for your website, InDPV offers you the possibil
 There are three simple steps to make your first REST API call. 
 
 ===I. Create Application ===
-Request your  client_id  and client_secret. 
+Request your  ''client_id''  and ''client_secret''. 
 
 ===II. Obtain an acess token ===
 Before your application can access InPDV private data using the API, it must obtain an access token that grants access to that API.
