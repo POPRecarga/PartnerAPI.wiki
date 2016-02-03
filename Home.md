@@ -423,16 +423,16 @@ Only authenticated user can do this.
 
 |Method|Resource|Parameters|Response|Notes|
 |---	|---	|---	|---	|---	|
-|POST	|/recurring/{}||(200)|Generate an OTPassword for the client.|
-|POST	|/recurring/authorize|Identifier, recurringToken|(200)|recurringToken value.	Authorize your application to use OCTB with the user.|
-|POST	|/recurring/payment|identifier, recurringToken, transaction (amount, description, currencyCode)|(201) |Creates and executes an approved payment in the system. |
+|POST|/recurring/{}||(200)|Generate an OTPassword for the client.|
+|POST|/recurring/authorize|Identifier, recurringToken|(200)|Authorize your application to use OCTB with the user recurringToken value.|
+|POST|/recurring/payment|identifier, recurringToken, transaction (amount, description, currencyCode)|(201) |Creates and executes an approved payment in the system.|
 
 ##4.Chargeback
 >Only authenticated user can do this.
 
 |Method|Resource|Parameters|Response|Notes|
 |---|---|---|---|---|
-|GET|/chargebacks/{transactionId}|transactionId|(200)|Performs the transaction chargeback. | 
+|GET|/chargebacks/{transactionId}|transactionId|(200)|Performs the transaction chargeback.| 
 
 #Contact
 **suporte@inpdv.com.br**
