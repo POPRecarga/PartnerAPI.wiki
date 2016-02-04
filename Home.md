@@ -1,5 +1,20 @@
 #Quick Links
-[[How To Use]#how-to-use]
+- [How To Use](#how-to-use) 
+  - [1.Authentication](#1authentication) 
+    - [1.1.Create Application](#11create-application)
+    - [1.2.Obtain an acess token](#12obtain-an-access-token)
+    - [1.3.Make an API call](#13make-an-api-call)
+  - [2.One-Time Payment](#2one-time-payment)
+    - [2.1.Make your first payment](#21make-your-first-payment)
+      - [2.1.1.Create Payment](#211create-payment)
+      - [2.1.2.Payment Approval](#212payment-approval)
+      - [2.1.3.Cancel Payment](#213cancel-payment)
+      - [2.1.4.Execute Payment](#214execute-payment)
+  - [3.Recurring Payments](#3recurring-payments)
+    - [3.1.Getting a RecurringToken](#31getting-a-recurringtoken)
+    - [3.2.Payment using a RecurringToken](#32payment-using-a-recurringtoken) 
+  - [4.Chargebacks](#4chargebacks)
+- [API RESOURCE REFERENCE](#api-resource-reference)
 
 #HOW TO USE
 
@@ -14,7 +29,7 @@ There are three simple steps to make your first REST API call.
 ###1.1.Create Application
 Request your  ''client_id''  and ''client_secret''. 
 
-###1.2.Obtain an acess token
+###1.2.Obtain an access token
 Before your application can access InPDV private data using the API, it must obtain an access token that grants access to that API. To get an access token, use HTTP Basic Authentication in a /token call with the client id and secret and include a preset grant_type set to client_credentials in the request body. InPDV Authorization Server will send to your application an access token. The specific kind of access token that InPDV provides is called a “Bearer Token”.
 
 Example Post
