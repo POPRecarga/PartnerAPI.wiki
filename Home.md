@@ -1,5 +1,5 @@
 #Quick Links
-- [How To Use](#how-to-use) 
+- [HOW TO USE](#how-to-use) 
   - [1.Authentication](#1authentication) 
     - [1.1.Create Application](#11create-application)
     - [1.2.Obtain an acess token](#12obtain-an-access-token)
