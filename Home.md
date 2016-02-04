@@ -432,7 +432,7 @@ Only authenticated user can do this.
 
 |Method|Resource|Parameters|Response|Notes|
 |---|---|---|---|---|
-|GET|/chargebacks/{transactionId}|transactionId|(200)|Performs the transaction chargeback.| 
+|GET|/chargebacks/{transactionId}|transactionId| (200) |Performs the transaction chargeback.| 
 
 #Contact
 **suporte@inpdv.com.br**
