@@ -1,3 +1,5 @@
+#Quick Links
+[[How To Use]#how-to-use]
 
 #HOW TO USE
 
