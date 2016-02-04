@@ -404,7 +404,7 @@ The following is an example GET request to execute a payment.
 
 |Method	|Resource|Parameters|Response	|Notes	|
 |---	|---	 |---	    |---	|---	|
-|POST|/token|grant_type, client_id, client_secret|(200)|Retrieves an access token to use the system|
+|POST|/token|grant_type, client_id, client_secret | (200)|Retrieves an access token to use the system|
 
 ##2.Payment
 Only authenticated user can do this.
@@ -412,11 +412,11 @@ Only authenticated user can do this.
 |Method|Resource|Parameters|Response|Notes|
 |---	|---	|---	|---	|---	|
 |POST|/payments|identifier, transaction(amount, description, currencyCode)|(201) |Creates a new payment in the system.|
-|PUT|/payments/{transactionId}/execute|transactionId|(200)|Execute the specified transaction.|
-|GET|/payments/{transactionId}/token/|transactionId|(200) Status of resent token services.|Resend a new token for a specified transaction.|
-|PUT|/payments/{transactionId}/token/{token}|transactionId, token|(200)|Authorize the specified transaction using specified token.|
-|GET|/payments/{transactionId}|transactionId|(200)|Retrieve payment transaction details.|
-|PUT|/payments/{transactionId}/cancel|transactionId|(200)|Cancel not executed transaction. Just pending, authorized and inactive transactions can be cancelled.|
+|PUT|/payments/{transactionId}/execute|transactionId| (200)|Execute the specified transaction.|
+|GET|/payments/{transactionId}/token/|transactionId| (200) Status of resent token services.|Resend a new token for a specified transaction.|
+|PUT|/payments/{transactionId}/token/{token}|transactionId, token| (200)|Authorize the specified transaction using specified token.|
+|GET|/payments/{transactionId}|transactionId| (200)|Retrieve payment transaction details.|
+|PUT|/payments/{transactionId}/cancel|transactionId| (200)|Cancel not executed transaction. Just pending, authorized and inactive transactions can be cancelled.|
 
 ##3.Recurring
 > Only authenticated user can do this.
