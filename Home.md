@@ -15,10 +15,10 @@
     - [3.2.Payment using a RecurringToken](#32payment-using-a-recurringtoken) 
   - [4.Chargebacks](#4chargebacks)
 - [API RESOURCE REFERENCE](#api-resource-reference)
-  - [1.Authentication](#1authentication)
-  - [2.Payment](#payment)
-  - [3.Recurring](#recurring)
-  - [4.Chargeback](#recurring)
+  - [1.Authentications](#1authentications)
+  - [2.Payment](#2payment)
+  - [3.Recurring](#3recurring)
+  - [4.Chargeback](#4recurring)
 
 #HOW TO USE
 
@@ -421,7 +421,7 @@ The following is an example GET request to execute a payment.
 #API RESOURCE REFERENCE
 **For resources below use as base API URL https://api.sandbox.inpdv.com.br**
 
-##1.Authentication
+##1.Authentications
 
 |Method	|Resource|Parameters|Notes	|
 |---	|---	 |---	    |---	|
