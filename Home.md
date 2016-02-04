@@ -15,6 +15,10 @@
     - [3.2.Payment using a RecurringToken](#32payment-using-a-recurringtoken) 
   - [4.Chargebacks](#4chargebacks)
 - [API RESOURCE REFERENCE](#api-resource-reference)
+  - [1.Authentication](#1authentication)
+  - [2.Payment](#payment)
+  - [3.Recurring](#recurring)
+  - [4.Chargeback](#recurring)
 
 #HOW TO USE
 
