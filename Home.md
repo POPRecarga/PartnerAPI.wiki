@@ -109,10 +109,7 @@ When the user approves the payment you can then, execute and complete it.
 
 For all forms of payments using InPDV, the user must activate his account previously. If the user is not already active, he will finish the order upon completing his registration.
 
-You can use one of the following method to integrate this payment option to your website:
-
 ![Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/SiteFlux.PNG)
-
 
 ###2.1.Make your first payment
 
