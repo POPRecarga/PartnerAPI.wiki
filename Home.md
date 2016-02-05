@@ -19,27 +19,23 @@
   - [2.Payment](#2payment)
   - [3.Recurring](#3recurring)
   - [4.Chargeback](#4recurring)
+- [Contact](#contact)
 
 #HOW TO USE
 
-If you need a new payment method for your website, InDPV offers you the possibility to add POP option for online payment for those that does not have a bank account or credit card. They can purchase credits through points of sale and use this credits in your website. 
-
-
+If you need a new payment method for your website, InDPV offers you the possibility to add POP recarga as online payment for those that don't have a bank account or credit card. They can purchase credits through sale points and use this credits in your website. 
 
 ##1.Authentication
 
-There are three simple steps to make your first REST API call. 
+There are three simple steps in order to make your first REST API call. 
 
 ###1.1.Create Application
-Request your  ''client_id''  and ''client_secret''. 
+Request your  ''client_id''  and ''client_secret'' from InPDV team(**suporte@inpdv.com.br**). 
 
 ###1.2.Obtain an access token
-Before your application can access InPDV private data using the API, it must obtain an access token that grants access to that API. To get an access token, use HTTP Basic Authentication in a /token call with the client id and secret and include a preset grant_type set to client_credentials in the request body. InPDV Authorization Server will send to your application an access token. The specific kind of access token that InPDV provides is called a “Bearer Token”.
+Before your application can access InPDV private data using the API, it must obtain an access token that grants access to our API. To get an access token, use HTTP Basic Authentication in a /token call with the client id and secret and include a preset grant_type set to client_credentials in the request body. InPDV Authorization Server will send to your application an access token. The specific kind of access token that InPDV provides is called a “Bearer Token”.
 
-Example Post
-The following is an example POST request to obtain access token.
-
-
+_The following is a POST request example to obtain access token:_
 ```
  POST /token HTTP/1.1
  Host: api.sandbox.inpdv.com.br
@@ -50,7 +46,6 @@ The following is an example POST request to obtain access token.
 ```
 
 The body of the request is all on one line. However, line feeds have been added to make the examples easier to read.
-
  ```
  POST /token HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
@@ -62,8 +57,7 @@ The body of the request is all on one line. However, line feeds have been added 
  &client_secret=9&uajd0
 ```
 
-Sample Response
-The following is the sample response:
+_The following is the sample response:_
 
 ```
  HTTP/1.1 200 OK
@@ -77,18 +71,15 @@ The following is the sample response:
 
 ###1.3.Make an API call
 
-Once you have your access token, you’re ready to make your call. Here’s a simple call to test InPDV API with only the required fields.
+Once you have your access token, you’re ready to start making your calls. Here’s a simple call to test InPDV API using just a few informations.
 
-Example GET
 ```
- The following is an example GET request to make an API Call.
  GET /users/me HTTP/1.1
  Host: api.sandbox.inpdv.com.br 
  Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
-Sample Response:
-The following is the sample response:
+_The following is the sample response:_
 ```
  HTTP/1.1 200 OK
  Content-Type: application/json; charset=utf-8
@@ -100,13 +91,7 @@ The following is the sample response:
 
 InPDV-issued access tokens can be used to access all the REST API endpoints and have a finite lifetime. You must write code to detect when an access token expires. You can either do this by keeping track of the ‘expires_in’ value (returned as a value in seconds) in the token request, or handle the error response (401 Unauthorized) from the API endpoint when an expired token is used.
 
-
 ***
-
-
-
-
-
 
 
 ##2.One-Time Payment
@@ -114,17 +99,18 @@ InPDV-issued access tokens can be used to access all the REST API endpoints and 
 The one-time payment involve three steps:
 
 **I.Pass payment information to create a payment:**
-First collect payment details from the user and pass them to InPDV.
+First collect payment details from the user and pass them to InPDV. We will create a _pending_ transaction that needs user approval.
 
 **II.Payment approval:**
-The user must approve the payment before you can execute and complete the sale.
+The user must approve the payment before you can execute and complete the sale. In order to do so, the user must give you an OTP.
 
 **III.Execute the payment:**
-When the user approves the payment you can complete the payment.
+When the user approves the payment you can then, execute and complete it.
 
 For all forms of payments using InPDV, the user must activate his account previously. If the user is not already active, he will finish the order upon completing his registration.
 
 You can use one of the following method to integrate this payment option to your website:
+
 
 
 <!--Adicionar Imagem pagina 5 -->
