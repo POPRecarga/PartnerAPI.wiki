@@ -111,9 +111,8 @@ For all forms of payments using InPDV, the user must activate his account previo
 
 You can use one of the following method to integrate this payment option to your website:
 
+![Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/SiteFlux.PNG)
 
-
-<!--Adicionar Imagem pagina 5 -->
 
 ###2.1.Make your first payment
 
