@@ -37,5 +37,5 @@ Content-Type: application/json; charset=utf-8
     "message":"The transaction have the wrong type."
 }
 ```
-> OBS: This error happens when you try to chargeback a transaction that was already chargebacked or when the transaction you tryed to chargeback isn't finished.
+> OBS: This error happens when you try to chargeback a transaction that was already charge backed or when the transaction you tried to chargeback isn't finished.
 <br/>
