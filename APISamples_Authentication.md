@@ -7,7 +7,7 @@
 ####Here are some samples resquest and responses of the Authentication API using fiddler:
 <br/>
 
-**Valid /token request:**
+**Valid POST at /token request:**
 ```
 POST /token HTTP/1.1
 Host: api.sandbox.inpdv.com.br
@@ -18,7 +18,7 @@ grant_type=client_credentials&client_id=10001&client_secret=3ad1442fec…
 ```
 <br/>
 
-**Valid /token response:**
+**Success POST at /token response:**
 ```
 HTTP/1.1 200 OK
 
@@ -33,7 +33,7 @@ HTTP/1.1 200 OK
 ```
 <br/>
 
-**Wrong client_id/client_secret /token response:**
+**Wrong client_id/client_secret at /token POST response:**
 ```
 HTTP/1.1 400 Bad Request
 
@@ -43,7 +43,7 @@ HTTP/1.1 400 Bad Request
 ```
 <br/>
 
-**If the token expired the sample response of any request will be:**
+**If the access token is expired/not valid, the sample response of any request will be:**
 ```
 HTTP/1.1 401 Unauthorized
 Content-Length: 61
