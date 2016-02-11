@@ -1,5 +1,4 @@
-#3.Recurring
-> Only authenticated user can do this.
+#Recurring API
 
 |Method|Resource|Notes|
 |---	|---	|---	|
@@ -8,6 +7,7 @@
 |POST|/recurring/payment|Creates and executes an approved payment in the system.|
 |PUT|/recurring/cancel/{identifier}|Cancel the OCTB relationship token.|
 
+<br/>
 ####Here are some samples resquest and responses of the Recurring API using fiddler:
 
 **Valid /recurring/{identifier} request:**
