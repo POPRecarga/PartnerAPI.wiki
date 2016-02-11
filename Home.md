@@ -441,9 +441,10 @@ Only authenticated user can do this.
 |Method|Resource|Notes|
 |---	|---	|---	|
 |PUT|/recurring/{identifier}|Generate an OTPassword for the client.|
-|PUT|/recurring/cancel/{identifier}|Cancel the OCTB relationship token.|
-|POST|/recurring/payment|Creates and executes an approved payment in the system.|
 |POST|/recurring/authorize/{identifier}|Authorize your application to use OCTB with the user recurringToken value.|
+|POST|/recurring/payment|Creates and executes an approved payment in the system.|
+|PUT|/recurring/cancel/{identifier}|Cancel the OCTB relationship token.|
+
 
 <br />
 
