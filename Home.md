@@ -302,6 +302,8 @@ _The following is a POST request example to generate an authentication OTPasswor
 The expected response is:
 > HTTP/1.1 200 OK
 
+![Authentication Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/Recurring.PNG)
+
 **AUTHORIZATION**
 
  After the authentication request, you need to collect the one-time password from the client in order to authorize and generate a recurring token for your application
@@ -326,6 +328,7 @@ _The following is the sample response:_
 ```
 >Obs: The recurringToken of the user must be passed on whenever you want to make a recurring payment
 
+![Authentication Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/Recurring2.PNG)
 
 ###3.2.Payment using a RecurringToken
 
@@ -369,8 +372,9 @@ _The following is the sample response:_
      }]
  }
 ```
-
 The response of recurring payment has only a link where you can get the specified transaction.
+
+![Authentication Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/Recurring3.PNG)
 
 ###3.3.Cancelling a RecurringToken
 
