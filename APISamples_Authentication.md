@@ -41,3 +41,15 @@ HTTP/1.1 400 Bad Request
     "error":"invalid_client"
 }
 ```
+<br/>
+
+**If the token expired the sample response of any request will be:**
+```
+HTTP/1.1 401 Unauthorized
+Content-Length: 61
+Content-Type: application/json; charset=utf-8
+
+{
+    "message":"Authorization has been denied for this request."
+}
+```
