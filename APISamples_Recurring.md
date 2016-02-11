@@ -21,7 +21,7 @@ Content-Length: 2
 ```
 <br/>
 
-**Valid /recurring/{identifier} response:**
+**Success /recurring/{identifier} response:**
 ```
 HTTP/1.1 200 OK
 ```
@@ -39,7 +39,7 @@ Content-Length: 8
 ```
 <br/>
 
-**Valid /recurring/authorize/{identifier} response:**
+**Success /recurring/authorize/{identifier} response:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 130
@@ -89,7 +89,7 @@ Content-Length: 354
 > _brandId and currencyCode are optional._
 <br/>
 
-**Valid /recurring/payment response:**
+**Success /recurring/payment response:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 186
@@ -101,5 +101,24 @@ Content-Type: application/json; charset=utf-8
     "amount":2.50,
     "links":[{"href":"https://inpdv-api-hmg.azurewebsites.net/payments/c3d6f7e5-1623-45b0-a581-c1f47f201816"}]
 }
+```
+<br/>
+
+**Valid /recurring/cancel request:**
+```
+PUT /recurring/cancel/+5511XXXXXXXXX HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Content-Type: application/json
+Authorization: Bearer cjXOVgtXnfvt1y18uzKkgpSb6aukJwoVSSBZ_TBHey…
+Content-Length: 0
+
+```
+<br/>
+
+**Success /recurring/cancel response:**
+```
+HTTP/1.1 200 OK
+Content-Length: 0
+
 ```
 <br/>
