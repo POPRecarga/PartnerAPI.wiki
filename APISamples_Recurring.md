@@ -10,7 +10,7 @@
 <br/>
 ####Here are some samples resquest and responses of the Recurring API using fiddler:
 
-**Valid /recurring/{identifier} request:**
+**Valid PUT at /recurring/{identifier} request:**
 ```
 PUT /recurring/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -21,13 +21,13 @@ Content-Length: 2
 ```
 <br/>
 
-**Success /recurring/{identifier} response:**
+**Success PUT /recurring/{identifier} response:**
 ```
 HTTP/1.1 200 OK
 ```
 <br/>
 
-**Valid /recurring/authorize/{identifier} request:**
+**Valid PUT at /recurring/authorize/{identifier} request:**
 ```
 PUT /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -39,7 +39,7 @@ Content-Length: 8
 ```
 <br/>
 
-**Success /recurring/authorize/{identifier} response:**
+**Success PUT at /recurring/authorize/{identifier} response:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 130
@@ -49,7 +49,7 @@ Content-Type: application/json; charset=utf-8
 ```
 <br/>
 
-**Wrong OTPassowrd /recurring/authorize/{identifier} response:**
+**Wrong OTPassowrd PUT at /recurring/authorize/{identifier} response:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 130
@@ -67,7 +67,7 @@ Content-Type: application/json; charset=utf-8
 ```
 <br/>
 
-**Valid /recurring/payment request:**
+**Valid POST at /recurring/payment request:**
 ```
 POST /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -89,7 +89,7 @@ Content-Length: 354
 > _brandId and currencyCode are optional._
 <br/>
 
-**Success /recurring/payment response:**
+**Success POST at /recurring/payment response:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 186
@@ -104,7 +104,7 @@ Content-Type: application/json; charset=utf-8
 ```
 <br/>
 
-**Valid /recurring/cancel request:**
+**Valid PUT at /recurring/cancel request:**
 ```
 PUT /recurring/cancel/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -115,7 +115,7 @@ Content-Length: 0
 ```
 <br/>
 
-**Success /recurring/cancel response:**
+**Success PUT at /recurring/cancel response:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 0
