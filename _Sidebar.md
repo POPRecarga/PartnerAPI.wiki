@@ -1,11 +1,10 @@
 #Quick Links
 - [HOW TO USE](#how-to-use) 
-  - [1.Authentication](#1authentication) 
-    - [1.1.Create Application](#11create-application)
-    - [1.2.Obtain an acess token](#12obtain-an-access-token)
-    - [1.3.Make an API call](#13make-an-api-call)
-  - [2.One-Time Payment](#2one-time-payment)
-    - [2.1.Make your first payment](#21make-your-first-payment)
+- [1.Authentication](#1authentication) 
+- [1.1.Create Application](#11create-application)
+- [1.2.Obtain an acess token](#12obtain-an-access-
+- [1.3.Make an API call](#13make-an-
+- [2.One-Time Payment](#2one-time-- [2.1.Make your first payment](#21make-your-first-payment)
       - [2.1.1.Create Payment](#211create-payment)
       - [2.1.2.Payment Approval](#212payment-approval)
       - [2.1.3.Cancel Payment](#213cancel-payment)
