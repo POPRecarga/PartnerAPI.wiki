@@ -15,6 +15,9 @@
     - [3.2.Payment using a RecurringToken](#32payment-using-a-recurringtoken) 
     - [3.3.Canceling a RecurringToken](#33cancelling-a-recurringtoken)
   - [4.Chargebacks](#4chargebacks)
+
+<br/>
+
 - [API RESOURCE REFERENCE](#api-resource-reference)
   - [1.Authentications](#1authentications)
   - [2.Payment](#2payment)
