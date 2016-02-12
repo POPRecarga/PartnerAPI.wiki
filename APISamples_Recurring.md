@@ -7,8 +7,8 @@
 |POST|/recurring/payment|Creates and executes an approved payment in the system.|
 |PUT|/recurring/cancel/{identifier}|Cancel the OCTB relationship token.|
 
-<br/>
 ####Here are some samples resquest and responses of the Recurring API using fiddler:
+<br/>
 
 **Valid PUT at /recurring/{identifier} request:**
 ```
