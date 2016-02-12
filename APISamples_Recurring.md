@@ -10,7 +10,7 @@
 ####Here are some samples resquest and responses of the Recurring API using fiddler:
 <br/>
 
-**Valid PUT at /recurring/{identifier} request:**
+**Valid PUT request at /recurring/{identifier}:**
 ```
 PUT /recurring/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -21,13 +21,13 @@ Content-Length: 2
 ```
 <br/>
 
-**Success PUT /recurring/{identifier} response:**
+**Success PUT response from /recurring/{identifier}:**
 ```
 HTTP/1.1 200 OK
 ```
 <br/>
 
-**Valid PUT at /recurring/authorize/{identifier} request:**
+**Valid PUT request at /recurring/authorize/{identifier}:**
 ```
 PUT /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -39,7 +39,7 @@ Content-Length: 8
 ```
 <br/>
 
-**Success PUT at /recurring/authorize/{identifier} response:**
+**Success PUT response from /recurring/authorize/{identifier}:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 130
@@ -49,7 +49,7 @@ Content-Type: application/json; charset=utf-8
 ```
 <br/>
 
-**Wrong OTPassowrd PUT at /recurring/authorize/{identifier} response:**
+**Wrong OTPassowrd PUT response from /recurring/authorize/{identifier}:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 130
@@ -67,7 +67,7 @@ Content-Type: application/json; charset=utf-8
 ```
 <br/>
 
-**Valid POST at /recurring/payment request:**
+**Valid POST request at /recurring/payment request:**
 ```
 POST /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -89,7 +89,7 @@ Content-Length: 354
 > _brandId and currencyCode are optional._
 <br/>
 
-**Success POST at /recurring/payment response:**
+**Success POST response from /recurring/payment response:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 186
@@ -104,7 +104,7 @@ Content-Type: application/json; charset=utf-8
 ```
 <br/>
 
-**Valid PUT at /recurring/cancel request:**
+**Valid PUT request at /recurring/cancel:**
 ```
 PUT /recurring/cancel/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -115,7 +115,7 @@ Content-Length: 0
 ```
 <br/>
 
-**Success PUT at /recurring/cancel response:**
+**Success PUT response from /recurring/cancel:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 0
