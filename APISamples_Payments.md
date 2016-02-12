@@ -1,5 +1,5 @@
 
-[//]: # #Payment
+[comment]: <>  #Payment
 [//]: # Only authenticated user can do this.
 
 [//]: # |Method|Resource|Notes|
