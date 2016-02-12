@@ -425,7 +425,7 @@ The following is an example GET request to execute a payment.
 |Method	|Resource|Notes	|
 |---	|---	 |---	    |
 |POST|/token|Retrieves an access token to use the system|
-
+For more authentication samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Authentication)
 <br />
 
 ##2.Payment
@@ -439,7 +439,7 @@ Only authenticated user can do this.
 |PUT|/payments/{transactionId}/token/{token}| Authorize the specified transaction using specified token.|
 |GET|/payments/{transactionId}|Retrieve payment transaction details.|
 |PUT|/payments/{transactionId}/cancel|Cancel not executed transaction. Just pending, authorized and inactive transactions can be cancelled.|
-
+For more payment samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Payments)
 <br />
 
 ##3.Recurring
@@ -451,7 +451,7 @@ Only authenticated user can do this.
 |POST|/recurring/authorize/{identifier}|Authorize your application to use OCTB with the user recurringToken value.|
 |POST|/recurring/payment|Creates and executes an approved payment in the system.|
 |PUT|/recurring/cancel/{identifier}|Cancel the OCTB relationship token.|
-
+For more recurring samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Recurring)
 
 <br />
 
@@ -461,7 +461,7 @@ Only authenticated user can do this.
 |Method|Resource|Notes|
 |---|---|---|
 |GET|/chargebacks/{transactionId}|Performs the transaction chargeback.| 
-
+For more chargebacks samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Chargeback)
 <br />
 
 #Contact
