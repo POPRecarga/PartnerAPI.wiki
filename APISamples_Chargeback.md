@@ -4,8 +4,9 @@
 |---|---|---|
 |GET|/chargebacks/{transactionId}|Performs the transaction chargeback.| 
 
-<br/>
+
 ####Here are some samples resquest and responses of the Chargeback API using fiddler:
+<br/>
 
 **Valid GET at /chargebacks/{transaction} request:**
 ```
