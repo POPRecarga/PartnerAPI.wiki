@@ -22,13 +22,14 @@ Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-f…
 Content-Length: 187
 
 {
-   "brandId": 1,
-   "identifier": "+5531993508096",
-   "transaction": {
-         "amount": 1.99,
-         "currencyCode": "BRL",
-         "description": "WoW Monhtly Sub"
-   }
+    "brandId": 1,
+    "identifier": "+5511XXXXXXXXX",
+    "transaction": {
+        "amount": 1.99,
+        "currencyCode": "BRL",
+        "description": "Product X"
+        "referralCode": "a48s4d87g8a9d5v8h4k4az48f4"  
+    }
 }
 ```
 <br/>
