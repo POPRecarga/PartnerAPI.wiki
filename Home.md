@@ -152,7 +152,7 @@ Content-Length: 190
 
 >Obs2:The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999
 
->Obs3: InPDV create his own transactionIds, if you want to keep track of your own ids use the parameter "referralCode"
+>Obs3: InPDV API create its own transactionIds, if you want to keep track of your application generated ids use the parameter "referralCode"
 
 _The following is the sample response:_
  ```
