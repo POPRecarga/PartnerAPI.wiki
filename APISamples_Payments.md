@@ -27,7 +27,7 @@ Content-Length: 187
     "transaction": {
         "amount": 1.99,
         "currencyCode": "BRL",
-        "description": "Product X"
+        "description": "Product X",
         "referralCode": "a48s4d87g8a9d5v8h4k4az48f4"  
     }
 }
