@@ -41,36 +41,36 @@ Before your application can access InPDV private data using the API, it must obt
 
 _The following is a POST request example to obtain access token:_
 ```
- POST /token HTTP/1.1
- Host: api.sandbox.inpdv.com.br
- content-type: application/x-www-form-urlencoded;charset=utf-8
- Content-Length: 71
- 
- grant_type=client_credentials&client_id=XY1234ABC&client_secret=9&uajd0
+POST /token HTTP/1.1
+Host: api.sandbox.inpdv.com.br
+content-type: application/x-www-form-urlencoded;charset=utf-8
+Content-Length: 71
+
+grant_type=client_credentials&client_id=XY1234ABC&client_secret=9&uajd0
 ```
 
 The body of the request is all on one line. However, line feeds have been added to make the examples easier to read.
- ```
- POST /token HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- content-type: application/x-www-form-urlencoded;charset=utf-8
- Content-Length: 71
- 
- grant_type=client_credentials
- &client_id=XY1234ABC
- &client_secret=9&uajd0
+```
+POST /token HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+content-type: application/x-www-form-urlencoded;charset=utf-8
+Content-Length: 71
+
+grant_type=client_credentials
+&client_id=XY1234ABC
+&client_secret=9&uajd0
 ```
 
 _The following is the sample response:_
 
 ```
- HTTP/1.1 200 OK
-  
- {
-     "access_token":"BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…",
-     "token_type":"bearer",
-     "expires_in":3599
- }
+HTTP/1.1 200 OK
+ 
+{
+    "access_token":"BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…",
+    "token_type":"bearer",
+    "expires_in":3599
+}
 ```
 
 ###1.3.Make an API call
@@ -78,19 +78,19 @@ _The following is the sample response:_
 Once you have your access token, you’re ready to start making your calls. Here’s a simple call to test InPDV API using just a few informations.
 
 ```
- GET /users/me HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+GET /users/me HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
 _The following is the sample response:_
 ```
- HTTP/1.1 200 OK
- Content-Type: application/json; charset=utf-8
- {
-     "identifier":"MyUserName",
-     "links":[]
- }
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{
+    "identifier":"MyUserName",
+    "links":[]
+}
 ```
 
 InPDV-issued access tokens can be used to access all the REST API endpoints and have a finite lifetime. You must write code to detect when an access token expires. You can either do this by keeping track of the ‘expires_in’ value (returned as a value in seconds) in the token request, or handle the error response (401 Unauthorized) from the API endpoint when an expired token is used.
@@ -130,51 +130,54 @@ To create a payment transaction you must to make a POST request in /payments res
  
 _The following is a POST request example to create a payment transaction._
 ```
- POST /payments HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
- Content-Length: 190
-  
- {
+POST /payments HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+Content-Length: 190
+
+{
     "brandId": 1,
     "identifier": "+5511XXXXXXXXX",
     "transaction": {
-          "amount": 1.99,
-          "currencyCode": "BRL",
-          "description": "Product X"
+        "amount": 1.99,
+        "currencyCode": "BRL",
+        "description": "Product X"
+        "referralCode": "a48s4d87g8a9d5v8h4k4az48f4"  
     }
- }
+}
 ```
 
->Obs:The parameters “brandId” and “currencyCode” are optional.
+>Obs:The parameters “brandId”, “currencyCode” and "referralCode" are optional.
 
 >Obs2:The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999
 
+>Obs3: InPDV create his own transactionIds, if you want to keep track of your own ids use the parameter "referralCode"
+
 _The following is the sample response:_
  ```
- HTTP/1.1 201 Created
- Content-Type: application/json; charset=utf-8
-  
- {
-     "id":"5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
-     "links":[
-     {
-         "href":"https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
-         "rel":"Self",
-         "method":"Get"
-     },
-     {
-         "href":"https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/token/{token-value}",
-         "rel":"Approval",
-         "method":"Put"
-     },
-     {
-         "href":" https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/cancel",
-         "rel":"Cancel",
-         "method":"Put"
-     }]
- }
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+ 
+{
+    "id":"5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
+    "links":[
+    {
+        "href":"https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
+        "rel":"Self",
+        "method":"Get"
+    },
+    {
+        "href":"https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/token/{token-value}",
+        "rel":"Approval",
+        "method":"Put"
+    },
+    {
+        "href":" https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/cancel",
+        "rel":"Cancel",
+        "method":"Put"
+    }]
+}
 ```
 >Obs: The response of create payment operation has all links that you need to get approve or cancel the specified >transaction.
 
@@ -184,36 +187,36 @@ To approve a payment transaction you must make a PUT request in /payments/{trans
 
 _The following is a PUT request example to approve a payment:_
 ```
- PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/token/{token} HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/token/{token} HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
 _The following is the sample response:_
 ```
- HTTP/1.1 200 OK
- Content-Type: application/json; charset=utf-8
-  
- {
-     "id":"0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
-     "links":[
-     {
-         "href":"https://api.sandbox.inpdv.com.br/payments/0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
-         "rel":"Self",
-         "method":"Get"
-     },
-     {
-         "href":"https://api.sandbox.inpdv.com.br/payments/0cf4e997-2c5d-4bf3-8238-1c4915c5cada/execute",
-         "rel":"Execute",
-         "method":"Put"
-     },
-     {
-         "href":"https://api.sandbox.inpdv.com.br/payments/0cf4e997-2c5d-4bf3-8238-1c4915c5cada/cancel",
-         "rel":"Cancel",
-         "method":"Put"
-     }]
- }
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+ 
+{
+    "id":"0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
+    "links":[
+    {
+        "href":"https://api.sandbox.inpdv.com.br/payments/0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
+        "rel":"Self",
+        "method":"Get"
+    },
+    {
+        "href":"https://api.sandbox.inpdv.com.br/payments/0cf4e997-2c5d-4bf3-8238-1c4915c5cada/execute",
+        "rel":"Execute",
+        "method":"Put"
+    },
+    {
+        "href":"https://api.sandbox.inpdv.com.br/payments/0cf4e997-2c5d-4bf3-8238-1c4915c5cada/cancel",
+        "rel":"Cancel",
+        "method":"Put"
+    }]
+}
 ```
 >Obs: The response of payment approval has all links that you need to execute or get the specified transaction.
 
@@ -222,10 +225,10 @@ To cancel a payment you must make a PUT request in /payments/{transactionId}/can
 
 _The following is a PUT request example to cancel a payment:_
 ```
- PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/cancel HTTP/1.1
- Host: sandbox.api.sandbox.inpdv.com.br 
- Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/cancel HTTP/1.1
+Host: sandbox.api.sandbox.inpdv.com.br 
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 >Obs: The payment will be canceled should not have been previously executed. You can cancel payment transactions already created or approved. 
 
@@ -233,17 +236,17 @@ _The following is a PUT request example to cancel a payment:_
 
 _The following is the sample response:_
 ```
- HTTP/1.1 200 OK
- Content-Type: application/json; charset=utf-8
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
  
- {
-     "id":"0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
-     "links":[
-     {
-         "href":"https://sandbox.api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
-         "rel":"Self",
-         "method":"Get"
-     }]}
+{
+    "id":"0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
+    "links":[
+    {
+        "href":"https://sandbox.api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
+        "rel":"Self",
+        "method":"Get"
+    }]}
 ```
 >Obs: The response of execute payment has only a link that you can get the specified transaction.
 
@@ -253,26 +256,26 @@ To execute a payment you must make a PUT request in /payments/{transactionId}/ex
 
 _The following is an example PUT request to execute a payment:_
 ```
- PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/execute HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+PUT /payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/execute HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
 _The following is the sample response:_
 ```
- HTTP/1.1 200 OK
- Content-Type: application/json; charset=utf-8 
- 
- {
-     "id":"0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
-     "links":[
-     {
-         "href":"https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
-         "rel":"Self",
-         "method":"Get"
-     }]
- }
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8 
+
+{
+    "id":"0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
+    "links":[
+    {
+        "href":"https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
+        "rel":"Self",
+        "method":"Get"
+    }]
+}
 ```
 >Obs: The response of execute payment has only a link that you can get the specified transaction.
 
@@ -296,10 +299,10 @@ In order to make a recurring payment you must first authenticate the relationshi
 
 _The following is a POST request example to generate an authentication OTPassword for the user._
 ```
- POST /recurring/+5531XXXXXXXXX HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- Content-Type: application/json
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+POST /recurring/+5531XXXXXXXXX HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Content-Type: application/json
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
 The expected response is:
@@ -313,19 +316,19 @@ The expected response is:
 
 _The following is a POST request example to authorize your application in order to get the recurring token._
 ```
- POST /recurring/authorize/+5531XXXXXXXXX HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+POST /recurring/authorize/+5531XXXXXXXXX HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
   
- “ClientOTP”
+“ClientOTP”
 ```
 	
 _The following is the sample response:_ 
 ```
- HTTP/1.1 200 OK
- Content-Length: 130
- Content-Type: application/json; charset=utf-8
- … 
+HTTP/1.1 200 OK
+Content-Length: 130
+Content-Type: application/json; charset=utf-8
+… 
   
 "2348f9d3e20f29f7cf0a964dd2d3edb359c86f497f8b12f13b6e5c9a8c3be374c491afa7f516c13629a47c2e03ce93d3392beab3a2e5a7150b7776fb9f3722f0"
 ```
@@ -341,39 +344,40 @@ Having the recurring Token of the user, making and executing a payment become si
 	
 _The following POST is an example of request to create and execute a new payment using the recurring method._
 ```
- POST /recurring/payment HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+POST /recurring/payment HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
   
- {
-     “brandId”: 1,
-     “identifier”: “+5511XXXXXXXXX”,
-     “recurringToken”: “185ac379da056f769ab594b77f143c0083916388dcdd14746…”,
-     “transaction”: {
-           “amount”: 1.99,
-           “currencyCode”: “BRL”,
-           “description”: “Product X”
-     }
- }
+{
+    “brandId”: 1,
+    “identifier”: “+5511XXXXXXXXX”,
+    “recurringToken”: “185ac379da056f769ab594b77f143c0083916388dcdd14746…”,
+    “transaction”: 
+    {
+        “amount”: 1.99,
+        “currencyCode”: “BRL”,
+        “description”: “Product X”
+    }
+}
 ```
 >Obs:The parameters “brandId” and “currencyCode” are optional.
 >Obs2:The parameter “identifier” is a user phone number in E.164 format. e.g., +5511999999999
 
 _The following is the sample response:_
 ```
- HTTP/1.1 201 Created
- Content-Type: application/json; charset=utf-8
-  
- {
-     "id":"0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
-     "links":[
-     {
-         "href":"https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
-         "rel":"Self",
-         "method":"Get"
-     }]
- }
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+ 
+{
+    "id":"0cf4e997-2c5d-4bf3-8238-1c4915c5cada",
+    "links":[
+    {
+        "href":"https://api.sandbox.inpdv.com.br/payments/5578a3ae-ee7f-4ed8-9e56-529da9f263d8",
+        "rel":"Self",
+        "method":"Get"
+    }]
+}
 ```
 The response of recurring payment has only a link where you can get the specified transaction.
 
@@ -385,9 +389,9 @@ If for some reason the client or your application need to end the Recurring rela
 
 
 ```
- PUT /recurring/cancel/+5531XXXXXXXXX HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+PUT /recurring/cancel/+5531XXXXXXXXX HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
   
 ```
 
@@ -410,10 +414,10 @@ To execute a chargeback transaction you must make a GET request in /chargebacks/
 Example GET
 The following is an example GET request to execute a payment.
 ```
- GET /chargebacks/5578a3ae-ee7f-4ed8-9e56-529da9f263d8 HTTP/1.1
- Host: api.sandbox.inpdv.com.br 
- Content-Type: application/json; charset=utf-8
- Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+GET /chargebacks/5578a3ae-ee7f-4ed8-9e56-529da9f263d8 HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
 
