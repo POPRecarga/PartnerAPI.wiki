@@ -46,7 +46,7 @@ Host: api.sandbox.inpdv.com.br
 content-type: application/x-www-form-urlencoded;charset=utf-8
 Content-Length: 71
 
-grant_type=client_credentials&client_id=XY1234ABC&client_secret=9&uajd0
+grant_type=client_credentials&client_id=3&client_secret=3333
 ```
 
 The body of the request is all on one line. However, line feeds have been added to make the examples easier to read.
@@ -57,8 +57,8 @@ content-type: application/x-www-form-urlencoded;charset=utf-8
 Content-Length: 71
 
 grant_type=client_credentials
-&client_id=XY1234ABC
-&client_secret=9&uajd0
+&client_id=3
+&client_secret=3333
 ```
 
 _The following is the sample response:_
