@@ -34,7 +34,7 @@ If you need a new payment method for your website, InDPV offers you the possibil
 There are three simple steps in order to make your first REST API call. 
 
 ###1.1.Create Application
-Request your  ''client_id''  and ''client_secret'' from InPDV team(**suporte@inpdv.com.br**). 
+Request your  ''client_id''  and ''client_secret'' from InPDV team(**suporte@inpdv.com.br**), or use the [Sandbox Example Store](https://github.com/POPRecarga/PartnerAPI/wiki/Sandbox-Informations#sandbox-api) in order to test our API calls.
 
 ###1.2.Obtain an access token
 Before your application can access InPDV private data using the API, it must obtain an access token that grants access to our API. To get an access token, use HTTP Basic Authentication in a /token call with the client id and secret and include a preset grant_type set to client_credentials in the request body. InPDV Authorization Server will send to your application an access token. The specific kind of access token that InPDV provides is called a “Bearer Token”.
