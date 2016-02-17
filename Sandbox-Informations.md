@@ -35,7 +35,7 @@ If you need to credit a number in order to make a purchase test you can use this
 
 ![Fluxogram](https://raw.githubusercontent.com/POPRecarga/PartnerAPI/master/POS_Step5.PNG)
 
-If it is the first time you add credit to your number you will receive a SMS asking for your CPF in order to confirm your account creation. If you can't confirm your account via SMS try acessing the [Sandbox User Portal](#sandbox-user-portal).
+If it is the first time you add credit to your number you will receive a SMS asking for your CPF in order to confirm your account creation. If you can't confirm your account via SMS try acessing the [Sandbox User Portal](https://portal.sandbox.inpdv.com.br/account).
 
 ### Sandbox User Portal
 https://portal.sandbox.inpdv.com.br/account
