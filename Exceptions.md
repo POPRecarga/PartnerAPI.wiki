@@ -3,7 +3,7 @@
 ##Exception Codes
 |Code|Code Description|
 |:---:|---   |
-|0|[UnknownError](#0unknown-error)|
+|0|[UnknownError](#0unknownerror)|
 |1|[NotFound](#1notfound)|
 |2|[InvalidIdentifier](#2invalididentifier)|
 |3|[InvalidConfiguration](#3invalidconfiguration)|
