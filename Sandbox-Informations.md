@@ -1,5 +1,5 @@
 # Sandbox
-The sandbox environment is a version of our API that work exactly like the real one, but used only for tests. All the API calls and transactions made in this environment does not count as a real one.
+The sandbox environment is a version of our API that work exactly like the real one, but used only for tests. In this environment you can make all the API calls and transactions you want, but they are not computed as real ones.
 
 ## Sandbox Links
 ### Sandbox API
