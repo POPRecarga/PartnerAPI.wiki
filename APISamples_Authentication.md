@@ -14,7 +14,7 @@ Host: api.sandbox.inpdv.com.br
 content-type: application/x-www-form-urlencoded;charset=utf-8
 Content-Length: 92
 
-grant_type=client_credentials&client_id=10001&client_secret=3ad1442fec…
+grant_type=client_credentials&client_id=3&client_secret=3333
 ```
 <br/>
 
