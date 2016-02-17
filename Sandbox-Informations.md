@@ -10,7 +10,7 @@ This is the URL of the sandbox API. If you want to do any test we have an exampl
 client_id = 3
 client_secret = 3333
 ```
-This store have Recurring Permissions and can do both One Time Payments and Recurring Payments.
+This store have OneClickPayment Scope and can do both One Time Payments and Recurring/OneClick Payments.
 >For more information on how to use the API click [here](https://github.com/POPRecarga/PartnerAPI/wiki#how-to-use)
 
 
