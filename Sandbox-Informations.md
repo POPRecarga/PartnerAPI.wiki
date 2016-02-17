@@ -11,7 +11,7 @@ client_id = 3
 client_secret = 3333
 ```
 This store have Recurring Permissions and can do both One Time Payments and Recurring Payments.
-For more information on how to use the API click [here](https://github.com/POPRecarga/PartnerAPI/wiki#how-to-use)
+>For more information on how to use the API click [here](https://github.com/POPRecarga/PartnerAPI/wiki#how-to-use)
 
 
 ### Sandbox POS Simulator
