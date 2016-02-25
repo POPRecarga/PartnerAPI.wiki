@@ -297,11 +297,11 @@ In order to make a recurring payment you must first authenticate the relationshi
 
 	First collect user identifier and pass it to InPDV.
 
-_The following is a POST request example to generate an authentication OTPassword for the user._
+_The following is a PUT request example to generate an authentication OTPassword for the user._
 ```
-POST /recurring/+5531XXXXXXXXX HTTP/1.1
+PUT /recurring/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
-Content-Type: application/json
+Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
@@ -316,10 +316,12 @@ The expected response is:
 
 _The following is a POST request example to authorize your application in order to get the recurring token._
 ```
-POST /recurring/authorize/+5531XXXXXXXXX HTTP/1.1
+POST /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
+Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
-  
+Content-Length: 8
+
 “ClientOTP”
 ```
 	
