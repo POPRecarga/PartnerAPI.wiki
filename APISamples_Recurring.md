@@ -27,9 +27,9 @@ HTTP/1.1 200 OK
 ```
 <br/>
 
-**Valid PUT request at /recurring/authorize/{identifier}:**
+**Valid POST request at /recurring/authorize/{identifier}:**
 ```
-PUT /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
+POST /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
 Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
@@ -39,7 +39,7 @@ Content-Length: 8
 ```
 <br/>
 
-**Success PUT response from /recurring/authorize/{identifier}:**
+**Success POST response from /recurring/authorize/{identifier}:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 130
@@ -69,11 +69,10 @@ Content-Type: application/json; charset=utf-8
 
 **Valid POST request at /recurring/payment request:**
 ```
-POST /recurring/authorize/+5511XXXXXXXXX HTTP/1.1
+POST /recurring/payment HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
 Content-Type: application/json;
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
-Content-Length: 354
 
 {
     "brandId": 1,
