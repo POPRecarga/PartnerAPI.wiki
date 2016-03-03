@@ -39,7 +39,7 @@ Content-Length: 187
 GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae HTTP/1.1
 Host: api.sandbox.inpdv.com.br
 Content-Type: application/json; charset=utf-8
-Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fRWRRjH8v_AMI2ooNON7RCY3ap7g6JEISSw…
+Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_3ap7ISSw…
 
 ```
 <br/>
