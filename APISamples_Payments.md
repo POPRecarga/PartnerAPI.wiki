@@ -13,6 +13,7 @@ Only authenticated user can do this.
 ####Here are some samples resquest and responses of the Payment API using fiddler:
 <br/>
 
+## Requests
 **Valid POST request at /payments:**
 ```
 POST /payments HTTP/1.1
@@ -34,7 +35,59 @@ Content-Length: 187
 ```
 <br/>
 
-**Success POST response from /payments response:**
+**Valid GET request at /payments/{transaction}:**
+```
+GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae HTTP/1.1
+Host: api.sandbox.inpdv.com.br
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fRWRRjH8v_AMI2ooNON7RCY3ap7g6JEISSw…
+
+```
+<br/>
+
+**Valid PUT request at /payments/{transaction}/token:**
+```
+GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae/token HTTP/1.1
+Host: api.sandbox.inpdv.com.br
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fscDRE…
+
+```
+<br/>
+
+**Valid PUT request at /payments/{transaction}/token/{token}:**
+```
+GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae/token/648741 HTTP/1.1
+Host: api.sandbox.inpdv.com.br
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fscDRE…
+
+```
+<br/>
+
+**Valid PUT request at /payments/{transaction}/execute:**
+```
+PUT /payments/0972741f-7aa1-47b8-a1aa-8774c7031c1c/execute HTTP/1.1
+Host: api.sandbox.inpdv.com.br
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fscDRE…
+
+```
+<br/>
+
+**Valid PUT request at /payments/{transaction}/cancel:**
+```
+PUT /payments/a48bfd6b-c671-4354-9cb9-49bcf196faf9/cancel HTTP/1.1
+Host: api.sandbox.inpdv.com.br
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fRWRRjH8v…
+
+```
+<br/>
+
+## Responses
+
+**Success POST response from /payments:**
 ```
 HTTP/1.1 201 Created
 Content-Length: 474
@@ -53,7 +106,7 @@ Content-Length: 474
 ```
 <br/>
 
-**Invalid amount POST response from /payments response:**
+**Invalid amount POST response from /payments:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 148
@@ -68,15 +121,7 @@ Content-Length: 148
 
 <br/>
 
-**Valid GET request at /payments/{transaction}:**
-```
-GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae HTTP/1.1
-Host: api.sandbox.inpdv.com.br
-Content-Type: application/json; charset=utf-8
-Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fRWRRjH8v_AMI2ooNON7RCY3ap7g6JEISSw…
 
-```
-<br/>
 
 **Sucess GET response at /payments/{transaction}:**
 ```
@@ -86,9 +131,31 @@ Content-Length: 92
 {
     "id":"96af9850-bdbb-42c0-95c3-cb6a5a3178ae",
     "status":"Authorized",
-    "amount":1.99,"links":[]
+    "amount":1.99,
+    "links":[]
 }
 ```
+<br/>
+
+**Sucess GET response at /payments/{transaction} when the transaction have one or more chargebacks:**
+```
+HTTP/1.1 200 OK
+Content-Length: 92
+
+{
+    "id":"96af9850-bdbb-42c0-95c3-cb6a5a3178ae",
+    "status":"Finalized",
+    "amount":20.00,
+    "links":[],
+    "chargebacks":
+    [
+        {"href":"http://localhost:58043/payments/9a21d151-e183-11e5-be9a-5cf9ddee0305"},
+        {"href":"http://localhost:58043/payments/eccffc91-e183-11e5-be9a-5cf9ddee0305"},
+        {"href":"http://localhost:58043/payments/58203abc-e184-11e5-be9a-5cf9ddee0305"}
+    ]
+}
+```
+> The amount is the original transaction amount, and the chargebacks are links to this transaction chargebacks
 <br/>
 
 **GET response at /payments/{transaction} using wrong transaction:**
@@ -108,16 +175,6 @@ Content-Length: 177
 <br/>
 
 
-**Valid PUT request at /payments/{transaction}/token:**
-```
-GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae/token HTTP/1.1
-Host: api.sandbox.inpdv.com.br
-Content-Type: application/json; charset=utf-8
-Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fscDRE…
-
-```
-<br/>
-
 **Success PUT response from /payments/{transaction}/token:**
 ```
 HTTP/1.1 200 OK
@@ -127,15 +184,6 @@ true
 ```
 <br/>
 
-**Valid PUT request at /payments/{transaction}/token/{token}:**
-```
-GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae/token/648741 HTTP/1.1
-Host: api.sandbox.inpdv.com.br
-Content-Type: application/json; charset=utf-8
-Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fscDRE…
-
-```
-<br/>
 
 **Success PUT response from /payments/{transaction}/token/{token}:**
 ```
@@ -184,7 +232,6 @@ Content-Length: 156
 ```
 <br/>
 
-
 **Wrong token PUT response from /payments/{transaction}/token/{token}:**
 ```
 HTTP/1.1 400 Bad Request
@@ -217,16 +264,6 @@ Content-Length: 121
 
 <br/>
 
-**Valid PUT request at /payments/{transaction}/execute:**
-```
-PUT /payments/0972741f-7aa1-47b8-a1aa-8774c7031c1c/execute HTTP/1.1
-Host: api.sandbox.inpdv.com.br
-Content-Type: application/json; charset=utf-8
-Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fscDRE…
-
-
-```
-<br/>
 
 **Success PUT response from /payments/{transaction}/execute:**
 ```
@@ -255,15 +292,6 @@ Content-Length: 145
 ```
 <br/>
 
-**Valid PUT request at /payments/{transaction}/cancel:**
-```
-PUT /payments/a48bfd6b-c671-4354-9cb9-49bcf196faf9/cancel HTTP/1.1
-Host: api.sandbox.inpdv.com.br
-Content-Type: application/json; charset=utf-8
-Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_CGzkgGi-fRWRRjH8v…
-
-```
-<br/>
 
 **Success PUT response from /payments/{transaction}/cancel:**
 ```
