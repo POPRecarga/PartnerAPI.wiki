@@ -413,8 +413,7 @@ _The expected response is:_
 
 To execute a chargeback transaction you must make a GET request in /chargebacks/{transactionId} resource, where {transactionId} is the identifier of a previously executed transaction.
 
-Example GET
-The following is an example GET request to execute a payment.
+The following is an example GET request to execute a chargeback.
 ```
 GET /chargebacks/5578a3ae-ee7f-4ed8-9e56-529da9f263d8 HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
@@ -422,6 +421,17 @@ Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
 
+**Partial Chargeback**
+
+You can also execute a partial chargeback. The request is very similar but you need to inform our API the amount you want to chargeback:
+```
+GET /chargebacks/5578a3ae-ee7f-4ed8-9e56-529da9f263d8/partial HTTP/1.1
+Host: api.sandbox.inpdv.com.br 
+Content-Type: application/json; charset=utf-8
+Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+
+"25.52"
+```
 
 #API RESOURCE REFERENCE
 **For resources below use as base API URL https://api.sandbox.inpdv.com.br**
@@ -467,6 +477,7 @@ For more recurring samples [click here](https://github.com/POPRecarga/PartnerAPI
 |Method|Resource|Notes|
 |---|---|---|
 |GET|/chargebacks/{transactionId}|Performs the transaction chargeback.| 
+|GET|/chargebacks/{transactionId}/partial|Performs a partial chargeback|
 For more chargebacks samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Chargeback)
 <br />
 
