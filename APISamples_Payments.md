@@ -10,8 +10,7 @@ Only authenticated user can do this.
 |PUT|/payments/{transactionId}/execute| Execute the specified transaction.|
 |PUT|/payments/{transactionId}/cancel|Cancel not executed transaction. Just pending, authorized and inactive transactions can be cancelled.|
 
-####Here are some samples resquest and responses of the Payment API using fiddler:
-<br/>
+####Below you can see some sample resquests and responses of the Payment API using fiddler.
 
 ## Requests
 **Valid POST request at /payments:**
