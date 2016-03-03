@@ -432,6 +432,8 @@ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 
 "25.52"
 ```
+The same transaction may have any number of partial chargebacks you want, but the sum of their amounts must be equal or lower than the original transaction.
+
 
 #API RESOURCE REFERENCE
 **For resources below use as base API URL https://api.sandbox.inpdv.com.br**
