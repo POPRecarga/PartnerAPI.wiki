@@ -48,7 +48,7 @@ Content-Type: application/json; charset=utf-8
 > OBS: The response id is the chargeback transactionId.
 
 <br/>
-**Invalid GET response from /chargebacks/{transaction}:**
+**GET response from /chargebacks/{transaction}/partial when the sum of chargebacks is higher than the original transaction or when you try to chargeback the same transaction again:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 140
@@ -58,7 +58,24 @@ Content-Type: application/json; charset=utf-8
     "code":4,
     "codeDescription":"InvalidTransaction",
     "extendedProperties":{"mS_LoggedBy":[{}]},
-    "message":"The transaction have the wrong type."
+    "message":"The chargeback exceeds the transaction available amount."
+}
+```
+> OBS: This error happens when you try to chargeback a transaction that was already chargebacked or when the transaction you tried to chargeback isn't finished.
+
+<br/>
+
+**GET response from /chargebacks/{transaction} when its over the chargeback time limit:**
+```
+HTTP/1.1 400 Bad Request
+Content-Length: 140
+Content-Type: application/json; charset=utf-8
+
+{
+    "code":4,
+    "codeDescription":"InvalidTransaction",
+    "extendedProperties":{"mS_LoggedBy":[{}]},
+    "message":"The transaction can't receive a chargeback because its time limit is expired."
 }
 ```
 > OBS: This error happens when you try to chargeback a transaction that was already chargebacked or when the transaction you tried to chargeback isn't finished.
