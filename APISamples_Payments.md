@@ -97,9 +97,9 @@ Content-Length: 474
     "amount":1.99,
     "links":
     [
-        {"href":"https://inpdv-api-hmg.azurewebsites.net/payments/4e319e3d-07f7-4181-9403-0505f01fd2cc"},
-        {"href":"https://inpdv-api-hmg.azurewebsites.net/payments/4e319e3d-07f7-4181-9403-0505f01fd2cc   /cancel","rel":"Cancel","method":"Put"},
-        {"href":"https://inpdv-api-hmg.azurewebsites.net/payments/4e319e3d-07f7-4181-9403-0505f01fd2cc/token/%7Btoken%20value%7D","rel":"Approval","method":"Put"}
+        {"href":"https://inpdv-api-sandbox.net/payments/4e319e3d..."},
+        {"href":"https://inpdv-api-sandbox.net/payments/4e319e3d.../cancel","rel":"Cancel","method":"Put"},
+        {"href":"https://inpdv-api-sandbox.net/payments/4e319e3d.../token/"tokenvalue","rel":"Approval","method":"Put"}
     ]
 }
 ```
