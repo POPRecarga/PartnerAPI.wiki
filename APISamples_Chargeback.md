@@ -1,4 +1,4 @@
-#Chargeback API
+#Chargeback
 
 |Method|Resource|Notes|
 |---|---|---|
