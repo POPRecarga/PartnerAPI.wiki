@@ -5,8 +5,6 @@
 |GET|/chargebacks/{transactionId}|Performs the transaction chargeback.| 
 |GET|/chargebacks/{transactionId}/partial|Performs a partial chargeback|
 
-####Here are some samples resquest and responses of the Chargeback API using fiddler:
-
 ## Requests
 
 **Valid GET request at /chargebacks/{transaction}:**
