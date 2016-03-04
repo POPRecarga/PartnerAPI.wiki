@@ -1,4 +1,4 @@
-#Recurring API
+#Recurring
 
 |Method|Resource|Notes|
 |---	|---	|---	|
