@@ -44,7 +44,9 @@ There are a few different error messages for this code, they are listed and expl
 |_RecurringToken is not active_|This message occurs when the API tries to use a RecurringToken that is not active in our database.|
 |_RecurringToken is now locked for mismatching._|This message occurs when the comparation between the RecurringToken sent to our API and the one saved in our database fails.|
 |_The transaction is not pending._|This message occurs when the API tries to resend a transaction token and the transaction is not pending.|
-|_The transaction already have a chargeback._|This error occurs when the API tries to chargeback a transaction that already have a chargeback.|
+|_This transaction can't receive a chargeback._|This error occurs when the API tries to chargeback a transaction that already have a chargeback.|
+|_The chargeback exceeds the transaction available amount._|This error occurs when the API tries to chargeback a transaction that exceeds the contract limit.|
+|_The chargeback exceeds the transaction available amount._|This message occurs when the API tries to chargeback a value bigger than the available for the transaction.|
 |_The transaction can't receive a chargeback because its time limit is expired._|This error occurs when the API tries to chargeback a transaction that has reached its limit date of chargeback.|
 
 ###5.NotAuthorizedTransaction
