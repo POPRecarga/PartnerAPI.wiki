@@ -4,7 +4,6 @@
 |---	|---	 |---	    |
 |POST|/token|Retrieves an access token to use the system|
 
-<br/>
 
 **Valid POST at /token request:**
 ```
