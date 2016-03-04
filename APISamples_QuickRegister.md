@@ -38,4 +38,4 @@ Authorization: Bearer mseoLPM5AQvCd64VC7vX2GvOct4JlA4iH…
 
 ## Responses
 
-Coming soon
+**Coming soon**
