@@ -4,7 +4,6 @@
 |---	|---	 |---	    |
 |POST|/token|Retrieves an access token to use the system|
 
-####Here are some samples resquest and responses of the Authentication API using fiddler:
 <br/>
 
 **Valid POST at /token request:**
