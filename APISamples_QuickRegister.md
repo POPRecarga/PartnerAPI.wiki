@@ -3,7 +3,6 @@
 |Method|Resource|Notes|
 |---|---|---|
 |POST|/register/|Create/Validate/Update an user account with the supplied information| 
-For more quick register samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_QuickRegister)
 <br />
 
 ## Requests
