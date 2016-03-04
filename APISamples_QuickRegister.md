@@ -1,4 +1,4 @@
-#QuickRegister API
+#Quick Register
 
 |Method|Resource|Notes|
 |---|---|---|
