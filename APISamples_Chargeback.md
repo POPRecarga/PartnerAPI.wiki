@@ -3,7 +3,7 @@
 |Method|Resource|Notes|
 |---|---|---|
 |GET|/chargebacks/{transactionId}|Performs the transaction chargeback.| 
-|GET|/chargebacks/{transactionId}/partial|Performs a partial chargeback|
+|PUT|/chargebacks/{transactionId}/partial|Performs a partial chargeback|
 
 ## Requests
 
@@ -18,9 +18,9 @@ Content-Length: 2
 ```
 <br/>
 
-**Valid GET request at /chargebacks/{transaction}/partial:**
+**Valid PUT request at /chargebacks/{transaction}/partial:**
 ```
-GET /chargebacks/c3d6f7e5-1623-45b0-a581-c1f47f201816/partial HTTP/1.1
+PUT /chargebacks/c3d6f7e5-1623-45b0-a581-c1f47f201816/partial HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
 Content-Type: application/json;
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
@@ -30,7 +30,7 @@ Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 > 10.50 is the value of the partial chargeback
 
 ## Responses
-**Success GET response from /chargebacks/{transaction} and /chargebacks/{transaction}/partial:**
+**Success GET response from /chargebacks/{transaction} and PUT response from /chargebacks/{transaction}/partial:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 91
@@ -46,7 +46,7 @@ Content-Type: application/json; charset=utf-8
 > OBS: The response id is the chargeback transactionId.
 
 <br/>
-**GET response from /chargebacks/{transaction}/partial when the sum of chargebacks is higher than the original transaction or when you try to chargeback the same transaction again:**
+**PUT response from /chargebacks/{transaction}/partial when the sum of chargebacks is higher than the original transaction or when you try to fully chargeback the same transaction again:**
 ```
 HTTP/1.1 400 Bad Request
 Content-Length: 140
