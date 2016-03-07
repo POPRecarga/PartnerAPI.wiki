@@ -471,7 +471,7 @@ Authorization: Bearer mseoLPM5AQvCd64VC7vX2GvOct4JlA4iH…
 ```
 > OBS: We use Correios address patterns
 
-> OBS2: In order to get acess to this method you will need a special permission. Ask suport@inpdv.com.br if you want more information.
+> OBS2: In order to use this method you will need a special permission. Ask suport@inpdv.com.br if you want more information.
 
 
 #API RESOURCE REFERENCE
