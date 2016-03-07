@@ -36,5 +36,7 @@ Authorization: Bearer mseoLPM5AQvCd64VC7vX2GvOct4JlA4iH…
 > OBS2: In order to get acess to this method you will need a special permission. Ask suport@inpdv.com.br if you want more information.
 
 ## Responses
-
-**Coming soon**
+**Success POST response from /register:**
+```
+HTTP/1.1 200 OK
+```
