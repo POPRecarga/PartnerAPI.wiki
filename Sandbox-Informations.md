@@ -17,7 +17,7 @@ This store have OneClickPayment Scope and can do both One Time Payments and Recu
 
 ### Creating an User Account in Sandbox
 
-In order to create an user account and test our API you will need a working cell phone that can receive SMS. We recommend following this steps:
+In order to create an user account and test our API you will need a working cell phone that can receive SMS. We recommend following this 2-Step Process.
 
 #### 1.Adding Credit to your account
 
@@ -49,7 +49,7 @@ There are two ways to activate your account.
 + Via Site - If you can't confirm your account via SMS you can use the user portal in order to make your first acess [Sandbox User Portal](https://portal.sandbox.inpdv.com.br/account).
 
 ### Sandbox User Portal
-This portal is used to create/access your account, and see your personal information, transaction history, contact information, etc.
+This portal can be used to create/access your account, and see your personal information, transaction history, contact information, etc.
 https://portal.sandbox.inpdv.com.br/account
 
 ### Working Simulator Store
