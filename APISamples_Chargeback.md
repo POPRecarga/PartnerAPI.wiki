@@ -20,10 +20,10 @@ Content-Length: 2
 
 **Valid PUT request at /chargebacks/{transaction}/partial:**
 ```
-PUT /chargebacks/c3d6f7e5-1623-45b0-a581-c1f47f201816/partial HTTP/1.1
-Host: api.sandbox.inpdv.com.br 
-Content-Type: application/json;
-Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
+PUT /chargebacks/144988a1-15d6-46c3-acd5-b1f3b6f35ce9/partial HTTP/1.1
+Host: api.sandbox.inpdv.com.br
+content-type: application/json;charset=utf-8
+Authorization: Bearer U_H5WZbAjoF5nFLIn5SvZff7Dumk_-m_fiAPDA7PsVp
 
 "10.50"
 ```
