@@ -49,13 +49,16 @@ Content-Type: application/json; charset=utf-8
 **PUT response from /chargebacks/{transaction}/partial when the sum of chargebacks is higher than the original transaction or when you try to fully chargeback the same transaction again:**
 ```
 HTTP/1.1 400 Bad Request
-Content-Length: 140
+Content-Length: 160
 Content-Type: application/json; charset=utf-8
 
 {
     "code":4,
     "codeDescription":"InvalidTransaction",
-    "extendedProperties":{"mS_LoggedBy":[{}]},
+    "extendedProperties":
+    {
+        "mS_LoggedBy":[{}]
+    },
     "message":"The chargeback exceeds the transaction available amount."
 }
 ```
