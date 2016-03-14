@@ -30,7 +30,7 @@ Authorization: Bearer U_H5WZbAjoF5nFLIn5SvZff7Dumk_-m_fiAPDA7PsVp
 > 10.50 is the value of the partial chargeback
 
 ## Responses
-**Success GET response from /chargebacks/{transaction} and PUT response from /chargebacks/{transaction}/partial:**
+**Success GET response from /chargebacks/{transaction} or Success PUT response from /chargebacks/{transaction}/partial:**
 ```
 HTTP/1.1 200 OK
 Content-Length: 91
