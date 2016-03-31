@@ -39,7 +39,7 @@ Content-Length: 8
 ```
 POST /recurring/payment HTTP/1.1
 Host: api.sandbox.inpdv.com.br 
-Content-Type: application/json;
+Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 
 {
