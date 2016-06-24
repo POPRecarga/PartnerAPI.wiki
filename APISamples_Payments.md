@@ -42,7 +42,7 @@ Authorization: Bearer oHPBScnPNxJYRe7f9jtvHsSk627_3ap7ISSw…
 ```
 <br/>
 
-**Valid PUT request at /payments/{transaction}/token:**
+**Valid GET request at /payments/{transaction}/token:**
 ```
 GET /payments/96af9850-bdbb-42c0-95c3-cb6a5a3178ae/token HTTP/1.1
 Host: api.sandbox.inpdv.com.br
