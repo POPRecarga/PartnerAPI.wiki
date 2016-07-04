@@ -3,6 +3,7 @@
 ##Exception Codes
 |Code|Code Description|
 |:---:|---   |
+|1|[NotFound](#1notfound)|
 |2|[InvalidIdentifier](#2invalididentifier)|
 |4|[InvalidTransaction](#4invalidtransaction)|
 |5|[NotAuthorizedTransaction](#5notauthorizedtransaction)|
@@ -19,6 +20,7 @@
 
 ##Exception Information
 
+###1.NotFound
 **Error message:** _Recurring Token doesnt exist or it was cancelled_
 
 This message occurs when the API tries to use/delete a RecurringToken that doesn't exist.
