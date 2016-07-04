@@ -3,7 +3,6 @@
 ##Exception Codes
 |Code|Code Description|
 |:---:|---   |
-|1|[NotFound](#1notfound)|
 |2|[InvalidIdentifier](#2invalididentifier)|
 |4|[InvalidTransaction](#4invalidtransaction)|
 |5|[NotAuthorizedTransaction](#5notauthorizedtransaction)|
@@ -19,11 +18,6 @@
 |18|[TokenAlreadyUsed](#18tokenalreadyused)|
 
 ##Exception Information
-
-###1.NotFound
-**Error message:** _The user/customer identified by '{identifier}' was not found._
-
-This message occurs when the API tries to create a payment using a number that is not registered in our database.
 
 **Error message:** _Recurring Token doesnt exist or it was cancelled_
 
