@@ -15,7 +15,6 @@
     - [3.2.Payment using a RecurringToken](#32payment-using-a-recurringtoken) 
     - [3.3.Canceling a RecurringToken](#33cancelling-a-recurringtoken)
   - [4.Chargebacks](#4chargebacks)
-  - [5.QuickRegisters](#5quickregisters)
   
 
 <br/>
@@ -25,7 +24,6 @@
   - [2.Payment](#2payment)
   - [3.Recurring](#3recurring)
   - [4.Chargeback](#4recurring)
-  - [5.QuickRegister](#5quickregister)
 - [Contact](#contact)
 
 #HOW TO USE
@@ -441,38 +439,6 @@ The same transaction may have any number of partial chargebacks you want, but th
 <br />
 <br />
 <br />
-##5.QuickRegisters
-
-The Quick Register API provides a method that allows your application to register your clients in our API faster. Supplying the Mandatory Fields in this method we can create and activate the account for that user, without him needing to confirm his account via SMS.
-
-**POST Request at /register passing us the user information:**
-```
-POST /register HTTP/1.1
-Host: api.sandbox.inpdv.com.br
-Content-Type: application/json;charset=utf-8
-Authorization: Bearer mseoLPM5AQvCd64VC7vX2GvOct4JlA4iH…
-
-{
-    // Mandatory Fields
-    "Identifier": "+5531XXXXXXXX",
-    "IdentityDocument": "71945683309",
-    
-    // Optional Fields
-    "Email": "contato@poprecarga.com.br",
-    "Gender": "Masculino",
-    "CEP": "05451070",
-    "State": "RS", 
-    "City": "Santa Catarina",
-    "Neighborhood": "Paraisopolis",
-    "Patio": "Rua Fedora Leão",
-    "PatioNumber": "98",
-    "Complement": "Bloco 112"
-}
-```
-> OBS: We use Correios address patterns
-
-> OBS2: In order to use this method you will need a special permission. Ask suport@inpdv.com.br if you want more information.
-
 
 #API RESOURCE REFERENCE
 **For resources below use as base API URL https://api.sandbox.inpdv.com.br**
@@ -520,15 +486,6 @@ For more recurring samples [click here](https://github.com/POPRecarga/PartnerAPI
 |GET|/chargebacks/{transactionId}|Performs the transaction chargeback.| 
 |PUT|/chargebacks/{transactionId}/partial|Performs a partial chargeback|
 For more chargebacks samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_Chargeback)
-<br />
-
-##5.QuickRegister
->Only special authenticated user can do this.
-
-|Method|Resource|Notes|
-|---|---|---|
-|POST|/register/|Create/Validate/Update an user account with the supplied information| 
-For more quick register samples [click here](https://github.com/POPRecarga/PartnerAPI/wiki/APISamples_QuickRegister)
 <br />
 
 #Contact
