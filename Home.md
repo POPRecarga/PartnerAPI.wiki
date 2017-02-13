@@ -231,7 +231,7 @@ Host: sandbox.api.sandbox.inpdv.com.br
 Content-Type: application/json; charset=utf-8
 Authorization: Bearer BNACateSkXmuLt5wKCp2PktcYYMRH5zZtugL0L4WeCpu1079Am…
 ```
->Obs: The payment will be canceled should not have been previously executed. You can cancel payment transactions already created or approved. 
+>Obs: The payment will be canceled should it not have been previously executed. You can cancel payment transactions already created or approved. 
 
 >Obs2: All transactions pending approval or pending execution are automatically canceled after an interval.
 
